@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>KI</title>
+  <title>KI — Visual Archive</title>
   <meta name="description" content="Personal visual archive and real-time 3D spatial studies by KI (kidian.my.id)." />
   <meta name="theme-color" content="#071D16" />
   <link rel="canonical" href="https://kidian.my.id/" />
@@ -59,6 +59,7 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
     }
 
     ::selection {
@@ -95,6 +96,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      touch-action: pan-y;
       cursor: grab;
     }
 
@@ -582,13 +584,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
       border-top: 1px solid var(--gold-faint);
       padding-top: 1.15rem;
       font-size: 0.625rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ivory-muted);
+    }
+
+    .overlay-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.25rem;
     }
 
     .overlay-footer span,
@@ -732,6 +741,10 @@
       .overlay-footer {
         font-size: 0.58rem;
         letter-spacing: 0.16em;
+      }
+
+      .overlay-links {
+        gap: 0.95rem;
       }
     }
   </style>
@@ -901,7 +914,10 @@
 
     <div class="overlay-footer">
       <span>KI — KIDIAN.MY.ID</span>
-      <a href="https://instagram.com/ki.izhere" target="_blank" rel="noreferrer noopener">INSTAGRAM ↗</a>
+      <div class="overlay-links">
+        <a href="https://www.linkedin.com/in/mohammad-rizki-dian-prasetyo" target="_blank" rel="noreferrer noopener">LINKEDIN ↗</a>
+        <a href="https://instagram.com/ki.izhere" target="_blank" rel="noreferrer noopener">INSTAGRAM ↗</a>
+      </div>
     </div>
   </aside>
 
