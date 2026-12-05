@@ -3,8 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>KI</title>
+  <title>KI — Visual Archive</title>
+  <meta name="description" content="Personal visual archive and real-time 3D spatial studies by KI (kidian.my.id)." />
+  <meta name="theme-color" content="#071D16" />
+  <link rel="canonical" href="https://kidian.my.id/" />
+
+  <!-- Open Graph & Social Card Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KI" />
+  <meta property="og:url" content="https://kidian.my.id/" />
+  <meta property="og:title" content="KI — Visual Archive" />
+  <meta property="og:description" content="Personal visual archive and real-time 3D spatial studies in emerald, champagne gold, and warm ivory." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="KI — Visual Archive" />
+  <meta name="twitter:description" content="Personal visual archive and real-time 3D spatial studies by KI." />
+
+  <!-- Bespoke Sphynx Emblem Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E8C578'/%3E%3Cstop offset='55%25' stop-color='%23D1A450'/%3E%3Cstop offset='100%25' stop-color='%23966C24'/%3E%3C/linearGradient%3E%3ClinearGradient id='i' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF5E1'/%3E%3Cstop offset='100%25' stop-color='%23DEC18B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23071D16' stroke='%23D1A450' stroke-width='2.3'/%3E%3Cpolygon points='35.7,18.2 32.9,8.2 40.3,15.0' fill='%23A87D2F'/%3E%3Cpolygon points='39.9,18.4 42.3,7.8 46.5,17.2' fill='url(%23g)'/%3E%3Cpolygon points='41.2,17.7 42.6,10.6 45.0,16.6' fill='url(%23i)' opacity='0.82'/%3E%3Cpath d='M35.7,18.0 C39.5,14.5 44.5,15.0 46.9,18.0 C49.3,19.8 49.3,21.4 47.7,22.3 C46.7,23.8 44.3,24.4 42.1,24.0 C38.9,23.3 36.5,21.0 35.7,18.0 Z' fill='url(%23i)'/%3E%3Cpolygon points='37.1,19.2 43.7,19.4 47.0,22.5 42.7,24.2 38.1,22.4' fill='%23D1A450' opacity='0.62'/%3E%3Cpolygon points='43.6,18.6 46.5,19.1 44.6,20.1' fill='%23071D16'/%3E%3Cpolygon points='48.1,20.3 49.2,20.5 48.4,21.4' fill='%23071D16'/%3E%3Cpath d='M37.7,22.0 C35.9,26.8 34.3,31.2 33.3,35.2 L43.1,35.6 C43.9,30.8 43.7,26.5 42.7,23.8 Z' fill='url(%23g)'/%3E%3Cpolygon points='40.3,23.9 42.9,23.9 43.5,35.2 39.9,35.2' fill='url(%23i)' opacity='0.85'/%3E%3Cpath d='M33.3,34.8 C26.3,38.8 23.3,45.8 25.3,53.8 L37.7,53.8 C39.3,45.2 39.1,39.2 38.7,34.8 Z' fill='%23C49641'/%3E%3Cpolygon points='33.3,34.8 38.7,34.8 37.7,43.8 30.5,40.6' fill='url(%23g)' opacity='0.92'/%3E%3Cpolygon points='30.5,40.6 37.7,43.8 34.7,53.8 26.5,49.2' fill='url(%23i)' opacity='0.58'/%3E%3Cpolygon points='26.5,49.2 34.7,53.8 25.3,53.8' fill='%23966C24'/%3E%3Cpolygon points='38.7,34.8 41.5,34.8 42.8,54.2 40.1,54.2' fill='url(%23i)'/%3E%3Cpolygon points='41.7,34.8 44.0,34.8 45.5,54.2 43.1,54.2' fill='url(%23g)'/%3E%3Cpolygon points='40.1,52.3 46.7,52.3 47.1,54.3 40.1,54.3' fill='url(%23i)'/%3E%3Cpath d='M25.7,53.8 C20.3,53.8 18.1,48.6 21.0,43.4 C23.1,39.6 21.3,35.2 19.1,33.2 L18.1,34.2 C19.9,36.2 21.1,39.4 19.1,42.8 C15.7,48.8 18.3,55.5 26.1,55.5 Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -17,10 +33,10 @@
       --gold: #D1A450;
       --gold-dim: rgba(209, 164, 80, 0.28);
       --gold-faint: rgba(209, 164, 80, 0.14);
-      --ivory-muted: rgba(255, 245, 225, 0.68);
+      --ivory-muted: rgba(255, 245, 225, 0.70);
       --font-serif: "Cormorant Garamond", Georgia, serif;
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --gutter: clamp(1.25rem, 4.2vw, 3.75rem);
+      --gutter: clamp(1.15rem, 4vw, 3.75rem);
     }
 
     * {
@@ -55,15 +71,15 @@
       pointer-events: none;
     }
 
-    /* Subtle Studio Atmosphere & Left-Column Text Legibility Gradient */
+    /* Studio Atmosphere & Left-Column Legibility Gradient */
     .ambient-vignette {
       position: fixed;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 76% 36%, rgba(209, 164, 80, 0.11) 0%, rgba(16, 68, 50, 0.14) 28%, transparent 56%),
-        linear-gradient(90deg, rgba(7, 29, 22, 0.90) 0%, rgba(7, 29, 22, 0.52) 48%, rgba(7, 29, 22, 0.10) 100%);
+        radial-gradient(circle at 75% 36%, rgba(209, 164, 80, 0.12) 0%, rgba(16, 68, 50, 0.15) 30%, transparent 58%),
+        linear-gradient(90deg, rgba(7, 29, 22, 0.90) 0%, rgba(7, 29, 22, 0.50) 48%, rgba(7, 29, 22, 0.08) 100%);
     }
 
     /* Main Application Shell */
@@ -81,7 +97,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1.5rem var(--gutter);
+      padding: 1.25rem var(--gutter);
     }
 
     .monogram {
@@ -147,30 +163,30 @@
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      padding: 1rem var(--gutter) 2.75rem;
-      min-height: 54svh;
+      padding: 0.75rem var(--gutter) 2rem;
+      flex: 1;
     }
 
     .hero-copy {
       position: relative;
-      padding-left: clamp(1.1rem, 2.4vw, 2.25rem);
+      padding-left: clamp(1rem, 2.4vw, 2.25rem);
       border-left: 1px solid var(--gold-dim);
-      max-width: 35rem;
+      max-width: 34rem;
     }
 
     .coords {
       font-size: 0.625rem;
-      letter-spacing: 0.32em;
+      letter-spacing: 0.30em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
       opacity: 0.94;
     }
 
     .hero-title {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(2.65rem, 5.2vw, 5.1rem);
+      font-size: clamp(2.65rem, 5.2vw, 5.05rem);
       line-height: 0.96;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -186,31 +202,31 @@
     }
 
     .hero-sub {
-      margin-top: 1.15rem;
-      font-size: 0.8rem;
-      line-height: 1.65;
-      letter-spacing: 0.05em;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      letter-spacing: 0.04em;
       color: var(--ivory-muted);
-      max-width: 24rem;
-      min-height: 2.65rem;
-      transition: opacity 0.28s ease, transform 0.28s ease;
+      max-width: 23rem;
+      min-height: 2.5rem;
+      transition: opacity 0.26s ease, transform 0.26s ease;
     }
 
     .hero-sub.is-fading {
-      opacity: 0.15;
+      opacity: 0.12;
       transform: translateY(3px);
     }
 
     .hero-actions {
-      margin-top: 1.85rem;
+      margin-top: 1.5rem;
       display: flex;
       align-items: center;
-      gap: 1.15rem;
+      gap: 1.1rem;
     }
 
     .magnetic-btn {
-      width: 3rem;
-      height: 3rem;
+      width: 2.85rem;
+      height: 2.85rem;
       border-radius: 999px;
       border: 1px solid var(--gold-dim);
       background: rgba(7, 29, 22, 0.58);
@@ -244,8 +260,8 @@
 
     /* Museum-Grade Lookbook Strip */
     .lookbook-section {
-      padding: 2rem var(--gutter) max(4.5rem, env(safe-area-inset-bottom));
-      background: linear-gradient(to bottom, rgba(7, 29, 22, 0.76), rgba(4, 18, 13, 0.97));
+      padding: 1.65rem var(--gutter) max(2.25rem, env(safe-area-inset-bottom));
+      background: linear-gradient(to bottom, rgba(7, 29, 22, 0.78), rgba(4, 18, 13, 0.97));
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -253,20 +269,20 @@
     .lookbook-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: clamp(1rem, 2.2vw, 2.25rem);
+      gap: clamp(0.85rem, 2vw, 2rem);
     }
 
     .plate-item {
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.5rem;
       min-width: 0;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .plate-item:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
 
     .plate-frame {
@@ -275,13 +291,13 @@
       border: 1px solid var(--gold-faint);
       background: var(--emerald-deep);
       overflow: hidden;
-      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
     .plate-item.is-active .plate-frame,
     .plate-item:hover .plate-frame {
       border-color: var(--gold);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38), 0 0 24px rgba(209, 164, 80, 0.20);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 20px rgba(209, 164, 80, 0.18);
     }
 
     .plate-canvas {
@@ -289,34 +305,33 @@
       height: 100%;
       display: block;
       object-fit: cover;
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .plate-item:hover .plate-canvas {
       transform: scale(1.04);
     }
 
-    /* Clean external index meta below frame */
+    /* Clean External Index Meta Below Frame */
     .plate-meta {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 0.6rem;
-      padding-top: 0.1rem;
+      gap: 0.5rem;
       min-width: 0;
     }
 
     .plate-num {
       font-family: var(--font-serif);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       letter-spacing: 0.12em;
       color: var(--gold);
       flex-shrink: 0;
     }
 
     .plate-title {
-      font-size: 0.6rem;
-      letter-spacing: 0.18em;
+      font-size: 0.58rem;
+      letter-spacing: 0.17em;
       text-transform: uppercase;
       color: var(--ivory-muted);
       white-space: nowrap;
@@ -340,10 +355,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.5rem var(--gutter) max(4.5rem, env(safe-area-inset-bottom));
+      padding: 1.25rem var(--gutter) max(2.5rem, env(safe-area-inset-bottom));
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .overlay-drawer.is-open {
@@ -355,7 +370,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.4rem;
       margin: auto 0;
     }
 
@@ -389,7 +404,7 @@
       align-items: center;
       gap: 1rem;
       border-top: 1px solid var(--gold-faint);
-      padding-top: 1.25rem;
+      padding-top: 1.15rem;
       font-size: 0.625rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -411,19 +426,18 @@
       opacity: 0.8;
     }
 
-    /* Responsive Mobile Layout */
+    /* Responsive Tablet & Mobile Layout — Zero Bottom Fold Clipping */
     @media (max-width: 900px) {
       .ambient-vignette {
         background:
-          radial-gradient(circle at 80% 34%, rgba(209, 164, 80, 0.12) 0%, rgba(16, 68, 50, 0.14) 30%, transparent 56%),
-          linear-gradient(105deg, rgba(7, 29, 22, 0.94) 0%, rgba(7, 29, 22, 0.74) 52%, rgba(7, 29, 22, 0.18) 100%);
+          radial-gradient(circle at 80% 30%, rgba(209, 164, 80, 0.13) 0%, rgba(16, 68, 50, 0.15) 32%, transparent 58%),
+          linear-gradient(105deg, rgba(7, 29, 22, 0.94) 0%, rgba(7, 29, 22, 0.72) 52%, rgba(7, 29, 22, 0.16) 100%);
       }
 
       .hero {
         grid-template-columns: 1fr;
-        min-height: 46svh;
-        padding-top: 0.5rem;
-        padding-bottom: 1.75rem;
+        padding-top: 0.25rem;
+        padding-bottom: 1.1rem;
       }
 
       .hero-copy {
@@ -432,7 +446,7 @@
 
       .lookbook-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 1.15rem 0.9rem;
+        gap: 0.85rem 0.85rem;
       }
     }
 
@@ -440,27 +454,72 @@
       .label-desktop { display: none; }
       .label-mobile { display: inline; }
 
+      .topbar {
+        padding-top: 0.95rem;
+        padding-bottom: 0.65rem;
+      }
+
+      .hero {
+        padding-top: 0.2rem;
+        padding-bottom: 0.95rem;
+      }
+
       .hero-copy {
-        max-width: 74%;
+        max-width: 72%;
+      }
+
+      .coords {
+        font-size: 0.56rem;
+        letter-spacing: 0.24em;
+        margin-bottom: 0.65rem;
       }
 
       .hero-title {
-        font-size: clamp(2.15rem, 9.5vw, 2.85rem);
+        font-size: clamp(2rem, 8.8vw, 2.65rem);
       }
 
       .hero-sub {
-        font-size: 0.72rem;
-        max-width: 15.2rem;
+        margin-top: 0.65rem;
+        font-size: 0.69rem;
+        line-height: 1.5;
+        max-width: 14.8rem;
+        min-height: 2.1rem;
+      }
+
+      .hero-actions {
+        margin-top: 0.95rem;
+        gap: 0.85rem;
+      }
+
+      .magnetic-btn {
+        width: 2.45rem;
+        height: 2.45rem;
       }
 
       .lookbook-section {
-        padding-top: 1.35rem;
-        padding-bottom: 4.75rem;
+        padding-top: 0.95rem;
+        padding-bottom: max(1.15rem, env(safe-area-inset-bottom));
+      }
+
+      .lookbook-grid {
+        gap: 0.7rem 0.75rem;
+      }
+
+      .plate-frame {
+        aspect-ratio: 16 / 9;
+      }
+
+      .plate-item {
+        gap: 0.35rem;
+      }
+
+      .plate-num {
+        font-size: 0.78rem;
       }
 
       .plate-title {
-        font-size: 0.54rem;
-        letter-spacing: 0.14em;
+        font-size: 0.52rem;
+        letter-spacing: 0.13em;
       }
 
       .overlay-footer {
@@ -481,10 +540,8 @@
     <header class="topbar">
       <a href="#top" class="monogram" aria-label="KI Home">
         <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- K in Brushed Champagne Gold -->
           <path d="M5 7V29" stroke="#D1A450" stroke-width="1.45" stroke-linecap="square"/>
           <path d="M18.5 7L6.5 18L19 29" stroke="#D1A450" stroke-width="1.45" stroke-linecap="square" stroke-linejoin="miter"/>
-          <!-- I in Warm Ivory with Editorial Serifs -->
           <path d="M24.5 7H31.5" stroke="#FFF5E1" stroke-width="1.35" stroke-linecap="square"/>
           <path d="M28 7V29" stroke="#FFF5E1" stroke-width="1.45" stroke-linecap="square"/>
           <path d="M24.5 29H31.5" stroke="#FFF5E1" stroke-width="1.35" stroke-linecap="square"/>
@@ -500,14 +557,14 @@
     <!-- Asymmetric Editorial Split Hero -->
     <main class="hero" id="top">
       <div class="hero-copy">
-        <p class="coords">06°09'S 106°32'E — PRIVATE ARCHIVE</p>
+        <p class="coords">06°09'S 106°32'E — PERSONAL INDEX</p>
         <h1 class="hero-title">
-          THE ART<br />
-          OF <em>spatial</em><br />
-          POETRY
+          FORM,<br />
+          <em>light</em> &amp;<br />
+          SILENCE
         </h1>
         <p class="hero-sub" id="activeCaption">
-          Study 02 — Luminous Emerald Crystal &amp; Brushed Champagne Gold Ribbon
+          02 — Smoked Emerald Crystal Knot &amp; Orbital Gold Wire
         </p>
         <div class="hero-actions">
           <button class="magnetic-btn" id="cycleShaderBtn" aria-label="Next Visual Study">
@@ -573,7 +630,7 @@
   <!-- Minimal Fullscreen Index Drawer -->
   <aside class="overlay-drawer" id="drawer" aria-hidden="true">
     <div class="topbar" style="padding: 0;">
-      <span class="coords" style="margin:0;">CURATED DIRECTORY</span>
+      <span class="coords" style="margin:0;">CURATED INDEX</span>
       <button class="index-trigger" id="closeDrawer">CLOSE [×]</button>
     </div>
 
@@ -585,7 +642,7 @@
     </ul>
 
     <div class="overlay-footer">
-      <span>KI — PERSONAL SPACE</span>
+      <span>KI — KIDIAN.MY.ID</span>
       <a href="https://instagram.com/ki.izhere" target="_blank" rel="noreferrer noopener">INSTAGRAM ↗</a>
     </div>
   </aside>
@@ -603,18 +660,44 @@
     import * as THREE from "three";
 
     /* -----------------------------------------------------------
-       1. FULL 360° STUDIO DOME ENVIRONMENT MAP (PMREM)
-       Wraps the entire 3D environment in rich emerald, champagne-gold,
-       and warm-ivory softbox gradients so glass and brushed gold
-       gleam vividly instead of reflecting black voids.
+       1. STUDY METADATA (GROUNDED & SYNCHRONIZED WITH 3D MODELS)
+    ----------------------------------------------------------- */
+    const studies = [
+      {
+        code: "PLATE 01 / 04",
+        caption: "01 — Warm Ivory Limestone Arch & Suspended Gold Ring"
+      },
+      {
+        code: "PLATE 02 / 04",
+        caption: "02 — Smoked Emerald Crystal Knot & Orbital Gold Wire"
+      },
+      {
+        code: "PLATE 03 / 04",
+        caption: "03 — Brushed Champagne Gold Sphere on Ivory Plinth"
+      },
+      {
+        code: "PLATE 04 / 04",
+        caption: "04 — Layered Emerald Glass Rings & Luminous Ivory Core"
+      }
+    ];
+
+    let activeIndex = 1;
+    const pointerTarget = new THREE.Vector2(0, 0);
+    const pointerCurrent = new THREE.Vector2(0, 0);
+
+    const cards = document.querySelectorAll(".plate-item");
+    const captionEl = document.getElementById("activeCaption");
+    const codeEl = document.getElementById("activeCode");
+    let captionTimer = null;
+
+    /* -----------------------------------------------------------
+       2. STUDIO DOME ENVIRONMENT MAP (PMREM)
     ----------------------------------------------------------- */
     function createLuxuryStudioEnv(renderer) {
       const pmrem = new THREE.PMREMGenerator(renderer);
       pmrem.compileEquirectangularShader();
 
       const envScene = new THREE.Scene();
-
-      // 360-degree studio dome shader
       const domeGeo = new THREE.SphereGeometry(24, 48, 32);
       const domeMat = new THREE.ShaderMaterial({
         side: THREE.BackSide,
@@ -636,14 +719,10 @@
             vec3 goldWarm    = vec3(0.85, 0.66, 0.32) * 1.45;
             vec3 ivoryGlow   = vec3(1.00, 0.96, 0.88) * 1.75;
 
-            // Smooth vertical studio gradient
             vec3 col = mix(emeraldDeep, emeraldMid, smoothstep(0.15, 0.65, h));
-
-            // Warm champagne-gold horizon bounce band
             float horizonBand = exp(-pow((dir.y - 0.05) * 4.2, 2.0));
             col = mix(col, goldWarm, horizonBand * 0.65);
 
-            // Overhead & side softbox specular panels
             float keyBox = smoothstep(0.55, 0.92, dot(dir, normalize(vec3(0.6, 0.65, 0.5))));
             float rimBox = smoothstep(0.62, 0.95, dot(dir, normalize(vec3(-0.75, 0.35, -0.45))));
             col += ivoryGlow * keyBox * 0.85;
@@ -663,355 +742,356 @@
     }
 
     /* -----------------------------------------------------------
-       2. MAIN HERO THREE.JS SCENE (LUMINOUS EMERALD GLASS + GOLD)
+       3. SHARED ARCHITECTURAL PBR MATERIALS & 4 SCULPTURE BUILDERS
     ----------------------------------------------------------- */
-    const heroCanvas = document.getElementById("webgl-stage");
-    const renderer = new THREE.WebGLRenderer({
-      canvas: heroCanvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: "high-performance"
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
-
-    const studioEnv = createLuxuryStudioEnv(renderer);
-
-    const scene = new THREE.Scene();
-    scene.environment = studioEnv;
-
-    const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, 8.2);
-
-    // Three-Point Studio Lighting (Key, Gold Rim, Emerald Under-Fill)
-    const keyLight = new THREE.DirectionalLight(0xFFF5E1, 2.6);
-    keyLight.position.set(5, 6, 7);
-    scene.add(keyLight);
-
-    const goldRim = new THREE.DirectionalLight(0xD1A450, 3.2);
-    goldRim.position.set(-6, -2, 5);
-    scene.add(goldRim);
-
-    const emeraldFill = new THREE.PointLight(0x1B7A56, 3.8, 16);
-    emeraldFill.position.set(2.2, -1.8, 3.5);
-    scene.add(emeraldFill);
-
-    // Smooth Architectural Sculpture Group
-    const sculptureGroup = new THREE.Group();
-    scene.add(sculptureGroup);
-
-    // Luminous Smoked Emerald Crystal Material (with subsurface glow so contours read clearly)
-    const glassMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x12543D,
-      emissive: 0x07291D,
-      emissiveIntensity: 0.65,
-      metalness: 0.12,
-      roughness: 0.08,
-      transmission: 0.72,
-      ior: 1.56,
-      thickness: 1.8,
-      attenuationColor: new THREE.Color(0x167854),
-      attenuationDistance: 1.4,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-      sheen: 0.65,
-      sheenRoughness: 0.25,
-      sheenColor: new THREE.Color(0xD1A450),
-      envMapIntensity: 1.85
-    });
-
-    const knotGeo = new THREE.TorusKnotGeometry(1.26, 0.31, 360, 72, 2, 3);
-    const mainRibbon = new THREE.Mesh(knotGeo, glassMaterial);
-    sculptureGroup.add(mainRibbon);
-
-    // Dual Brushed Champagne Gold Orbital Rings
-    const goldRingMaterial = new THREE.MeshStandardMaterial({
-      color: 0xDFB45E,
-      emissive: 0x2A1D06,
-      emissiveIntensity: 0.25,
-      metalness: 0.92,
-      roughness: 0.18,
-      envMapIntensity: 1.75
-    });
-
-    const haloOuter = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.017, 32, 220), goldRingMaterial);
-    haloOuter.rotation.set(Math.PI * 0.36, Math.PI * 0.18, 0);
-    sculptureGroup.add(haloOuter);
-
-    const haloInner = new THREE.Mesh(new THREE.TorusGeometry(1.52, 0.011, 24, 180), goldRingMaterial);
-    haloInner.rotation.set(-Math.PI * 0.28, Math.PI * 0.32, 0.4);
-    sculptureGroup.add(haloInner);
-
-    // Subtle Floating Champagne Gold Micro-Dust
-    const particleCount = 75;
-    const posArray = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      posArray[i * 3] = (Math.random() - 0.5) * 10;
-      posArray[i * 3 + 1] = (Math.random() - 0.5) * 6.5;
-      posArray[i * 3 + 2] = (Math.random() - 0.5) * 4;
-    }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute("position", new THREE.BufferAttribute(posArray, 3));
-    const particleMat = new THREE.PointsMaterial({
-      color: 0xD1A450,
-      size: 0.024,
-      transparent: true,
-      opacity: 0.52
-    });
-    const particles = new THREE.Points(particleGeo, particleMat);
-    scene.add(particles);
-
-    // Responsive Sculpture Placement
-    function layoutSculpture() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-
-      if (w <= 600) {
-        sculptureGroup.position.set(1.22, 0.34, 0);
-        sculptureGroup.scale.setScalar(0.64);
-      } else if (w <= 900) {
-        sculptureGroup.position.set(1.45, 0.3, 0);
-        sculptureGroup.scale.setScalar(0.76);
-      } else {
-        sculptureGroup.position.set(2.05, 0.22, 0);
-        sculptureGroup.scale.setScalar(1.0);
-      }
-    }
-    layoutSculpture();
-    window.addEventListener("resize", layoutSculpture);
-
-    /* -----------------------------------------------------------
-       3. GALLERY-GRADE 3D STUDIO RENDERS FOR THE 4 PLATES
-       Each plate is composed like an architectural still-life photograph
-       with proper pedestals, rim lights, and luminous PBR materials.
-    ----------------------------------------------------------- */
-    function render3DLookbookPlates() {
-      const canvases = document.querySelectorAll(".plate-canvas");
-      const width = 960;
-      const height = 600;
-
-      const offRenderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-      offRenderer.setSize(width, height);
-      offRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      offRenderer.toneMappingExposure = 1.25;
-
-      const offCam = new THREE.PerspectiveCamera(30, width / height, 0.1, 50);
-      offCam.position.set(0, 0.25, 6.4);
+    function createSharedMaterials() {
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x12543D,
+        emissive: 0x07291D,
+        emissiveIntensity: 0.65,
+        metalness: 0.12,
+        roughness: 0.08,
+        transmission: 0.72,
+        ior: 1.56,
+        thickness: 1.8,
+        attenuationColor: new THREE.Color(0x167854),
+        attenuationDistance: 1.4,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        sheen: 0.65,
+        sheenRoughness: 0.25,
+        sheenColor: new THREE.Color(0xD1A450),
+        envMapIntensity: 1.85
+      });
 
       const goldMat = new THREE.MeshStandardMaterial({
         color: 0xE2B862,
         emissive: 0x2B1D06,
-        emissiveIntensity: 0.28,
+        emissiveIntensity: 0.26,
         metalness: 0.92,
-        roughness: 0.16,
-        envMapIntensity: 1.85
+        roughness: 0.17,
+        envMapIntensity: 1.82
       });
 
-      const ivoryStoneMat = new THREE.MeshStandardMaterial({
+      const ivoryMat = new THREE.MeshStandardMaterial({
         color: 0xFFF5E1,
         emissive: 0x2A2216,
-        emissiveIntensity: 0.12,
-        roughness: 0.38,
-        metalness: 0.04,
-        envMapIntensity: 1.2
+        emissiveIntensity: 0.14,
+        roughness: 0.36,
+        metalness: 0.05,
+        envMapIntensity: 1.25
       });
 
-      canvases.forEach((targetCanvas) => {
-        const idx = Number(targetCanvas.dataset.plate);
-        targetCanvas.width = width;
-        targetCanvas.height = height;
-
-        const plateScene = new THREE.Scene();
-        plateScene.environment = studioEnv;
-
-        const pKey = new THREE.DirectionalLight(0xFFF5E1, 2.6);
-        pKey.position.set(4.5, 6.5, 5.5);
-        plateScene.add(pKey);
-
-        const pRim = new THREE.DirectionalLight(0xD1A450, 2.8);
-        pRim.position.set(-5.5, -1.5, 4.5);
-        plateScene.add(pRim);
-
-        if (idx === 0) {
-          // 01: IVORY ARCH — Sculpted Warm Ivory Portal + Floating Gold Halo & Base Plinth
-          plateScene.background = new THREE.Color(0xF8ECDA);
-
-          const baseStep = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.18, 1.4), ivoryStoneMat);
-          baseStep.position.set(0, -1.02, 0);
-          plateScene.add(baseStep);
-
-          // Left & Right Pillars + Top Arch Crown
-          const pillarGeo = new THREE.BoxGeometry(0.34, 1.15, 0.44);
-          const leftPillar = new THREE.Mesh(pillarGeo, ivoryStoneMat);
-          leftPillar.position.set(-0.78, -0.38, 0);
-          plateScene.add(leftPillar);
-
-          const rightPillar = new THREE.Mesh(pillarGeo, ivoryStoneMat);
-          rightPillar.position.set(0.78, -0.38, 0);
-          plateScene.add(rightPillar);
-
-          // Half-Torus Arch Crown
-          const crownGeo = new THREE.TorusGeometry(0.78, 0.17, 36, 96, Math.PI);
-          const crown = new THREE.Mesh(crownGeo, ivoryStoneMat);
-          crown.position.set(0, 0.18, 0);
-          plateScene.add(crown);
-
-          // Suspended Brushed Champagne Gold Ring inside the Archway
-          const suspendedRing = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.045, 32, 120), goldMat);
-          suspendedRing.position.set(0, 0.08, 0.12);
-          suspendedRing.rotation.set(0.22, -0.38, 0);
-          plateScene.add(suspendedRing);
-
-        } else if (idx === 1) {
-          // 02: EMERALD KNOT — Luminous Emerald Glass Knot + Gold Orbit Wire
-          plateScene.background = new THREE.Color(0x061B14);
-
-          const backGlow = new THREE.PointLight(0x219168, 5.5, 10);
-          backGlow.position.set(0, 0, -1.2);
-          plateScene.add(backGlow);
-
-          const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.98, 0.25, 260, 56, 2, 3), glassMaterial);
-          knot.rotation.set(0.35, 0.65, 0.12);
-          plateScene.add(knot);
-
-          const wireOrbit = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.015, 24, 160), goldMat);
-          wireOrbit.rotation.set(1.05, 0.35, 0.2);
-          plateScene.add(wireOrbit);
-
-        } else if (idx === 2) {
-          // 03: SOLAR ORB — Luminous Brushed Champagne Gold Sphere on Architectural Ivory Pedestal
-          plateScene.background = new THREE.Color(0x061913);
-
-          const frontWarm = new THREE.PointLight(0xFFF5E1, 4.2, 10);
-          frontWarm.position.set(1.6, 1.8, 3.2);
-          plateScene.add(frontWarm);
-
-          const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.35, 1.5), ivoryStoneMat);
-          plinth.position.set(0, -1.06, 0);
-          plinth.rotation.y = 0.42;
-          plateScene.add(plinth);
-
-          // Thin Gold Trim Collar on Plinth Top
-          const collar = new THREE.Mesh(new THREE.BoxGeometry(1.53, 0.04, 1.53), goldMat);
-          collar.position.set(0, -0.37, 0);
-          collar.rotation.y = 0.42;
-          plateScene.add(collar);
-
-          const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.7, 72, 72), goldMat);
-          sphere.position.set(0, 0.36, 0.04);
-          plateScene.add(sphere);
-
-        } else {
-          // 04: NOCTURNE — Layered Emerald Crystal Rings + Gold Caustic Core
-          plateScene.background = new THREE.Color(0x051610);
-
-          const coreLight = new THREE.PointLight(0xD1A450, 5.2, 9);
-          coreLight.position.set(0, 0, 0.4);
-          plateScene.add(coreLight);
-
-          const outerCrystal = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.17, 44, 180), glassMaterial);
-          outerCrystal.rotation.set(0.68, 0.42, 0.15);
-          plateScene.add(outerCrystal);
-
-          const midGold = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.032, 32, 180), goldMat);
-          midGold.rotation.set(-0.58, 0.48, 0.25);
-          plateScene.add(midGold);
-
-          const innerPearl = new THREE.Mesh(new THREE.SphereGeometry(0.26, 48, 48), ivoryStoneMat);
-          plateScene.add(innerPearl);
-        }
-
-        offRenderer.render(plateScene, offCam);
-        const ctx = targetCanvas.getContext("2d");
-        ctx.drawImage(offRenderer.domElement, 0, 0, width, height);
-      });
-
-      offRenderer.dispose();
+      return { glassMat, goldMat, ivoryMat };
     }
-    render3DLookbookPlates();
+
+    function buildStudyGroup(idx, mats) {
+      const g = new THREE.Group();
+
+      if (idx === 0) {
+        // 01: IVORY ARCH — Sculpted Warm Ivory Portal + Suspended Gold Ring
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.2, 1.35), mats.ivoryMat);
+        plinth.position.set(0, -1.12, 0);
+        g.add(plinth);
+
+        const pillarGeo = new THREE.BoxGeometry(0.36, 1.22, 0.46);
+        const leftPillar = new THREE.Mesh(pillarGeo, mats.ivoryMat);
+        leftPillar.position.set(-0.8, -0.42, 0);
+        g.add(leftPillar);
+
+        const rightPillar = new THREE.Mesh(pillarGeo, mats.ivoryMat);
+        rightPillar.position.set(0.8, -0.42, 0);
+        g.add(rightPillar);
+
+        const crown = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.18, 36, 96, Math.PI), mats.ivoryMat);
+        crown.position.set(0, 0.18, 0);
+        g.add(crown);
+
+        const suspendedRing = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.048, 32, 128), mats.goldMat);
+        suspendedRing.position.set(0, 0.08, 0.1);
+        suspendedRing.rotation.set(0.18, -0.35, 0);
+        suspendedRing.name = "innerRing";
+        g.add(suspendedRing);
+
+      } else if (idx === 1) {
+        // 02: EMERALD KNOT — Smoked Emerald Crystal Knot + Dual Gold Halos
+        const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.18, 0.29, 320, 64, 2, 3), mats.glassMat);
+        knot.name = "mainKnot";
+        g.add(knot);
+
+        const haloOuter = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.016, 28, 200), mats.goldMat);
+        haloOuter.rotation.set(Math.PI * 0.36, Math.PI * 0.18, 0);
+        haloOuter.name = "haloOuter";
+        g.add(haloOuter);
+
+        const haloInner = new THREE.Mesh(new THREE.TorusGeometry(1.44, 0.011, 24, 160), mats.goldMat);
+        haloInner.rotation.set(-Math.PI * 0.28, Math.PI * 0.32, 0.4);
+        haloInner.name = "haloInner";
+        g.add(haloInner);
+
+      } else if (idx === 2) {
+        // 03: SOLAR ORB — Brushed Champagne Gold Sphere on Architectural Ivory Plinth
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.56, 1.38, 1.56), mats.ivoryMat);
+        plinth.position.set(0, -1.04, 0);
+        plinth.rotation.y = 0.45;
+        g.add(plinth);
+
+        const collar = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.045, 1.6), mats.goldMat);
+        collar.position.set(0, -0.33, 0);
+        collar.rotation.y = 0.45;
+        g.add(collar);
+
+        const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.76, 72, 72), mats.goldMat);
+        sphere.position.set(0, 0.46, 0.04);
+        sphere.name = "solarSphere";
+        g.add(sphere);
+
+      } else {
+        // 04: NOCTURNE — Layered Emerald Crystal Ring + Gold Orbit + Ivory Core
+        const outerCrystal = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.19, 44, 180), mats.glassMat);
+        outerCrystal.rotation.set(0.68, 0.42, 0.15);
+        outerCrystal.name = "outerCrystal";
+        g.add(outerCrystal);
+
+        const midGold = new THREE.Mesh(new THREE.TorusGeometry(0.94, 0.034, 32, 180), mats.goldMat);
+        midGold.rotation.set(-0.58, 0.48, 0.25);
+        midGold.name = "midGold";
+        g.add(midGold);
+
+        const innerPearl = new THREE.Mesh(new THREE.SphereGeometry(0.3, 48, 48), mats.ivoryMat);
+        innerPearl.name = "innerPearl";
+        g.add(innerPearl);
+      }
+
+      return g;
+    }
 
     /* -----------------------------------------------------------
-       4. INTERACTIVE STUDY SWITCHER, KEYBOARD NAV & POINTER INERTIA
+       4. INITIALIZE MAIN STAGE + OFFSCREEN THUMBNAILS (SAFE FALLBACK)
     ----------------------------------------------------------- */
-    const studies = [
-      {
-        code: "PLATE 01 / 04",
-        caption: "Study 01 — Warm Ivory Monolith & Champagne Gold Architectural Balance",
-        rotOffset: 0.0,
-        emissiveHex: 0x1F180B,
-        emissiveInt: 0.42,
-        envBoost: 1.95,
-        haloTilt: 0.36
-      },
-      {
-        code: "PLATE 02 / 04",
-        caption: "Study 02 — Luminous Emerald Crystal & Brushed Champagne Gold Ribbon",
-        rotOffset: 1.15,
-        emissiveHex: 0x07291D,
-        emissiveInt: 0.65,
-        envBoost: 1.85,
-        haloTilt: 0.62
-      },
-      {
-        code: "PLATE 03 / 04",
-        caption: "Study 03 — Solar Vessel & High-Contrast Grazing Gold Dispersion",
-        rotOffset: 2.35,
-        emissiveHex: 0x241906,
-        emissiveInt: 0.55,
-        envBoost: 2.15,
-        haloTilt: 0.95
-      },
-      {
-        code: "PLATE 04 / 04",
-        caption: "Study 04 — Nocturne Caustics & Deep Botanical Emerald Glass",
-        rotOffset: 3.45,
-        emissiveHex: 0x062419,
-        emissiveInt: 0.72,
-        envBoost: 1.75,
-        haloTilt: 1.25
+    try {
+      const heroCanvas = document.getElementById("webgl-stage");
+      const renderer = new THREE.WebGLRenderer({
+        canvas: heroCanvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+
+      const studioEnv = createLuxuryStudioEnv(renderer);
+      const mats = createSharedMaterials();
+
+      const scene = new THREE.Scene();
+      scene.environment = studioEnv;
+
+      const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 8.2);
+
+      // Three-Point Studio Lighting
+      const keyLight = new THREE.DirectionalLight(0xFFF5E1, 2.6);
+      keyLight.position.set(5, 6, 7);
+      scene.add(keyLight);
+
+      const goldRim = new THREE.DirectionalLight(0xD1A450, 3.2);
+      goldRim.position.set(-6, -2, 5);
+      scene.add(goldRim);
+
+      const emeraldFill = new THREE.PointLight(0x1B7A56, 3.8, 16);
+      emeraldFill.position.set(2.2, -1.8, 3.5);
+      scene.add(emeraldFill);
+
+      // Stage Root & All 4 Synchronized 3D Sculptures
+      const stageRoot = new THREE.Group();
+      scene.add(stageRoot);
+
+      const studyGroups = [0, 1, 2, 3].map((i) => {
+        const grp = buildStudyGroup(i, mats);
+        const isInitial = i === activeIndex;
+        grp.visible = isInitial;
+        grp.scale.setScalar(isInitial ? 1 : 0.001);
+        stageRoot.add(grp);
+        return grp;
+      });
+      const groupScales = [0.001, 1.0, 0.001, 0.001];
+
+      // Subtle Floating Champagne Gold Micro-Dust
+      const particleCount = 65;
+      const posArray = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        posArray[i * 3] = (Math.random() - 0.5) * 10;
+        posArray[i * 3 + 1] = (Math.random() - 0.5) * 6.5;
+        posArray[i * 3 + 2] = (Math.random() - 0.5) * 4;
       }
-    ];
+      const particleGeo = new THREE.BufferGeometry();
+      particleGeo.setAttribute("position", new THREE.BufferAttribute(posArray, 3));
+      const particleMat = new THREE.PointsMaterial({
+        color: 0xD1A450,
+        size: 0.024,
+        transparent: true,
+        opacity: 0.50
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
 
-    let activeIndex = 1;
-    let targetRotOffset = studies[1].rotOffset;
-    let currentRotOffset = studies[1].rotOffset;
-    let targetEnvBoost = studies[1].envBoost;
-    let targetEmissiveInt = studies[1].emissiveInt;
-    const targetEmissiveColor = new THREE.Color(studies[1].emissiveHex);
-    let targetHaloTilt = studies[1].haloTilt;
+      function layoutSculpture() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
 
-    const pointerTarget = new THREE.Vector2(0, 0);
-    const pointerCurrent = new THREE.Vector2(0, 0);
+        if (w <= 600) {
+          stageRoot.position.set(1.18, 0.42, 0);
+          stageRoot.scale.setScalar(0.62);
+        } else if (w <= 900) {
+          stageRoot.position.set(1.42, 0.32, 0);
+          stageRoot.scale.setScalar(0.75);
+        } else {
+          stageRoot.position.set(2.05, 0.22, 0);
+          stageRoot.scale.setScalar(1.0);
+        }
+      }
+      layoutSculpture();
+      window.addEventListener("resize", layoutSculpture);
 
-    const cards = document.querySelectorAll(".plate-item");
-    const captionEl = document.getElementById("activeCaption");
-    const codeEl = document.getElementById("activeCode");
-    let captionTimer = null;
+      // Render 480x300 Lookbook Plate Thumbnails & Dispose Offscreen WebGL Context Immediately
+      function renderLookbookThumbnails() {
+        const canvases = document.querySelectorAll(".plate-canvas");
+        const width = 480;
+        const height = 300;
+        const bgColors = [0xF8ECDA, 0x061B14, 0x061913, 0x051610];
 
+        const offRenderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+        offRenderer.setSize(width, height);
+        offRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        offRenderer.toneMappingExposure = 1.25;
+
+        const offEnv = createLuxuryStudioEnv(offRenderer);
+        const offMats = createSharedMaterials();
+        const offCam = new THREE.PerspectiveCamera(30, width / height, 0.1, 50);
+        offCam.position.set(0, 0.18, 6.4);
+
+        canvases.forEach((targetCanvas) => {
+          const idx = Number(targetCanvas.dataset.plate);
+          targetCanvas.width = width;
+          targetCanvas.height = height;
+
+          const plateScene = new THREE.Scene();
+          plateScene.environment = offEnv;
+          plateScene.background = new THREE.Color(bgColors[idx]);
+
+          const pKey = new THREE.DirectionalLight(0xFFF5E1, 2.6);
+          pKey.position.set(4.5, 6.5, 5.5);
+          plateScene.add(pKey);
+
+          const pRim = new THREE.DirectionalLight(0xD1A450, 2.8);
+          pRim.position.set(-5.5, -1.5, 4.5);
+          plateScene.add(pRim);
+
+          if (idx === 1 || idx === 3) {
+            const glow = new THREE.PointLight(idx === 1 ? 0x219168 : 0xD1A450, 5.0, 10);
+            glow.position.set(0, 0, idx === 1 ? -1.1 : 0.4);
+            plateScene.add(glow);
+          }
+
+          const model = buildStudyGroup(idx, offMats);
+          if (idx === 0) model.rotation.set(0.06, -0.22, 0);
+          if (idx === 1) model.rotation.set(0.35, 0.65, 0.12);
+          if (idx === 2) model.rotation.set(0.08, 0.15, 0);
+          if (idx === 3) model.rotation.set(0.12, -0.18, 0);
+          plateScene.add(model);
+
+          offRenderer.render(plateScene, offCam);
+          const ctx = targetCanvas.getContext("2d");
+          ctx.drawImage(offRenderer.domElement, 0, 0, width, height);
+        });
+
+        // Clean up offscreen GPU resources completely
+        offEnv.dispose();
+        offMats.glassMat.dispose();
+        offMats.goldMat.dispose();
+        offMats.ivoryMat.dispose();
+        offRenderer.dispose();
+        offRenderer.forceContextLoss();
+      }
+      renderLookbookThumbnails();
+
+      // 60fps Animation Loop with Smooth Model Transitions
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsed = clock.getElapsedTime();
+
+        pointerCurrent.lerp(pointerTarget, 0.055);
+        stageRoot.rotation.y = pointerCurrent.x * 0.45;
+        stageRoot.rotation.x = -pointerCurrent.y * 0.28;
+
+        for (let i = 0; i < studyGroups.length; i++) {
+          const targetS = i === activeIndex ? 1.0 : 0.001;
+          groupScales[i] += (targetS - groupScales[i]) * 0.09;
+          const grp = studyGroups[i];
+          grp.scale.setScalar(groupScales[i]);
+          grp.visible = groupScales[i] > 0.015;
+
+          if (grp.visible) {
+            if (i === 0) {
+              grp.rotation.y = Math.sin(elapsed * 0.35) * 0.24;
+              const ring = grp.getObjectByName("innerRing");
+              if (ring) ring.rotation.y = elapsed * 0.55;
+            } else if (i === 1) {
+              const knot = grp.getObjectByName("mainKnot");
+              const hOut = grp.getObjectByName("haloOuter");
+              const hIn = grp.getObjectByName("haloInner");
+              if (knot) {
+                knot.rotation.y = elapsed * 0.24;
+                knot.rotation.x = Math.sin(elapsed * 0.2) * 0.22;
+              }
+              if (hOut) hOut.rotation.z = elapsed * 0.16;
+              if (hIn) hIn.rotation.z = -elapsed * 0.22;
+            } else if (i === 2) {
+              grp.rotation.y = elapsed * 0.22;
+              const sphere = grp.getObjectByName("solarSphere");
+              if (sphere) sphere.position.y = 0.46 + Math.sin(elapsed * 1.1) * 0.045;
+            } else if (i === 3) {
+              const outer = grp.getObjectByName("outerCrystal");
+              const mid = grp.getObjectByName("midGold");
+              if (outer) {
+                outer.rotation.y = elapsed * 0.22;
+                outer.rotation.z = 0.15 + Math.sin(elapsed * 0.3) * 0.12;
+              }
+              if (mid) mid.rotation.y = -elapsed * 0.34;
+            }
+          }
+        }
+
+        particles.rotation.y = -elapsed * 0.025 + pointerCurrent.x * 0.06;
+        renderer.render(scene, camera);
+      }
+      animate();
+    } catch (err) {
+      console.warn("WebGL unavailable, running static studio backdrop:", err);
+    }
+
+    /* -----------------------------------------------------------
+       5. INTERACTIVE CONTROLS, TOUCH SWIPE & DRAWER NAVIGATION
+    ----------------------------------------------------------- */
     function selectStudy(index) {
       if (index === activeIndex) return;
       activeIndex = index;
       cards.forEach((c, idx) => c.classList.toggle("is-active", idx === index));
 
-      // Smooth caption transition
       captionEl.classList.add("is-fading");
       clearTimeout(captionTimer);
       captionTimer = setTimeout(() => {
         captionEl.textContent = studies[index].caption;
         captionEl.classList.remove("is-fading");
-      }, 150);
+      }, 140);
 
       codeEl.textContent = studies[index].code;
-      targetRotOffset = studies[index].rotOffset;
-      targetEnvBoost = studies[index].envBoost;
-      targetEmissiveInt = studies[index].emissiveInt;
-      targetEmissiveColor.setHex(studies[index].emissiveHex);
-      targetHaloTilt = studies[index].haloTilt;
     }
 
     cards.forEach((card) => {
@@ -1029,8 +1109,32 @@
     }
 
     window.addEventListener("pointermove", (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+
+    // Mobile touch parallax + horizontal swipe to switch studies
+    let touchStartX = 0;
+    let touchStartY = 0;
+    window.addEventListener("touchstart", (e) => {
+      if (e.touches.length > 0) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
     window.addEventListener("touchmove", (e) => {
-      if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      if (e.touches.length > 0) {
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    window.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length > 0) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) selectStudy((activeIndex + 1) % studies.length);
+          else selectStudy((activeIndex - 1 + studies.length) % studies.length);
+        }
+      }
     }, { passive: true });
 
     // Magnetic Button Micro-Interaction
@@ -1071,29 +1175,6 @@
         selectStudy((activeIndex - 1 + studies.length) % studies.length);
       }
     });
-
-    // 60fps Render Loop
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
-
-      pointerCurrent.lerp(pointerTarget, 0.05);
-      currentRotOffset += (targetRotOffset - currentRotOffset) * 0.05;
-      glassMaterial.envMapIntensity += (targetEnvBoost - glassMaterial.envMapIntensity) * 0.05;
-      glassMaterial.emissiveIntensity += (targetEmissiveInt - glassMaterial.emissiveIntensity) * 0.05;
-      glassMaterial.emissive.lerp(targetEmissiveColor, 0.05);
-      haloOuter.rotation.x += (Math.PI * targetHaloTilt - haloOuter.rotation.x) * 0.05;
-
-      mainRibbon.rotation.y = elapsed * 0.24 + currentRotOffset + pointerCurrent.x * 0.5;
-      mainRibbon.rotation.x = Math.sin(elapsed * 0.2) * 0.22 - pointerCurrent.y * 0.38;
-      haloOuter.rotation.z = elapsed * 0.15;
-      haloInner.rotation.z = -elapsed * 0.21;
-      particles.rotation.y = -elapsed * 0.025 + pointerCurrent.x * 0.06;
-
-      renderer.render(scene, camera);
-    }
-    animate();
   </script>
 </body>
 </html>
