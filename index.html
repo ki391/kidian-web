@@ -95,6 +95,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: grab;
+    }
+
+    .app-shell.is-dragging {
+      cursor: grabbing;
+      user-select: none;
     }
 
     /* Minimal Top Header */
@@ -226,7 +232,8 @@
       margin-top: 1.5rem;
       display: flex;
       align-items: center;
-      gap: 1.1rem;
+      flex-wrap: wrap;
+      gap: 0.95rem;
     }
 
     .magnetic-btn {
@@ -241,6 +248,7 @@
       display: grid;
       place-items: center;
       cursor: pointer;
+      flex-shrink: 0;
       transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -251,9 +259,36 @@
 
     .action-caption {
       font-size: 0.65rem;
-      letter-spacing: 0.25em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--ivory-muted);
+      white-space: nowrap;
+    }
+
+    .inspect-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.52rem 0.95rem;
+      border: 1px solid var(--gold-dim);
+      background: rgba(7, 29, 22, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .inspect-pill:hover {
+      border-color: var(--gold);
+      background: rgba(209, 164, 80, 0.16);
+      color: var(--ivory);
     }
 
     /* Hairline Divider */
@@ -283,10 +318,12 @@
       flex-direction: column;
       gap: 0.5rem;
       min-width: 0;
+      outline: none;
       transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .plate-item:hover {
+    .plate-item:hover,
+    .plate-item:focus-visible {
       transform: translateY(-3px);
     }
 
@@ -300,7 +337,8 @@
     }
 
     .plate-item.is-active .plate-frame,
-    .plate-item:hover .plate-frame {
+    .plate-item:hover .plate-frame,
+    .plate-item:focus-visible .plate-frame {
       border-color: var(--gold);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 20px rgba(209, 164, 80, 0.18);
     }
@@ -347,6 +385,143 @@
 
     .plate-item.is-active .plate-title {
       color: var(--ivory);
+    }
+
+    /* Study Specification Dossier Sheet */
+    .study-sheet {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(26rem, 100vw);
+      z-index: 40;
+      background: rgba(4, 18, 13, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--gold-dim);
+      padding: 1.35rem clamp(1.25rem, 3vw, 2.25rem) max(1.75rem, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transform: translateX(-102%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    .study-sheet.is-open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--gold-faint);
+      padding-bottom: 0.9rem;
+    }
+
+    .sheet-index {
+      font-size: 0.625rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .sheet-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+
+    .sheet-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 3.4vw, 2.55rem);
+      line-height: 1.02;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+
+    .sheet-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .sheet-note {
+      font-size: 0.8rem;
+      line-height: 1.68;
+      color: var(--ivory-muted);
+    }
+
+    .sheet-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--gold-faint);
+    }
+
+    .spec-cell dt {
+      font-size: 0.56rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.22rem;
+    }
+
+    .spec-cell dd {
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: var(--ivory);
+    }
+
+    .sheet-hint {
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ivory-muted);
+      opacity: 0.78;
+    }
+
+    .sheet-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-top: 1px solid var(--gold-faint);
+      padding-top: 0.95rem;
+    }
+
+    .sheet-btn-group {
+      display: inline-flex;
+      gap: 0.5rem;
+    }
+
+    .sheet-btn {
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.48rem 0.75rem;
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .sheet-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(209, 164, 80, 0.1);
     }
 
     /* Fullscreen Index Overlay */
@@ -431,7 +606,7 @@
       opacity: 0.8;
     }
 
-    /* Responsive Tablet & Mobile Layout — Zero Bottom Fold Clipping */
+    /* Responsive Tablet & Mobile Layout — Zero Bottom Fold & Right Edge Clipping */
     @media (max-width: 900px) {
       .ambient-vignette {
         background:
@@ -446,7 +621,7 @@
       }
 
       .hero-copy {
-        max-width: 78%;
+        max-width: 74%;
       }
 
       .lookbook-grid {
@@ -470,7 +645,7 @@
       }
 
       .hero-copy {
-        max-width: 72%;
+        max-width: 66%;
       }
 
       .coords {
@@ -480,25 +655,36 @@
       }
 
       .hero-title {
-        font-size: clamp(2rem, 8.8vw, 2.65rem);
+        font-size: clamp(1.95rem, 8.4vw, 2.6rem);
       }
 
       .hero-sub {
         margin-top: 0.65rem;
-        font-size: 0.69rem;
+        font-size: 0.68rem;
         line-height: 1.5;
-        max-width: 14.8rem;
+        max-width: 14.2rem;
         min-height: 2.1rem;
       }
 
       .hero-actions {
-        margin-top: 0.95rem;
-        gap: 0.85rem;
+        margin-top: 0.9rem;
+        gap: 0.6rem;
       }
 
       .magnetic-btn {
-        width: 2.45rem;
-        height: 2.45rem;
+        width: 2.35rem;
+        height: 2.35rem;
+      }
+
+      .action-caption {
+        font-size: 0.58rem;
+        letter-spacing: 0.18em;
+      }
+
+      .inspect-pill {
+        padding: 0.44rem 0.72rem;
+        font-size: 0.55rem;
+        letter-spacing: 0.18em;
       }
 
       .lookbook-section {
@@ -527,6 +713,22 @@
         letter-spacing: 0.13em;
       }
 
+      .study-sheet {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-height: 62svh;
+        border-right: none;
+        border-top: 1px solid var(--gold-dim);
+        transform: translateY(102%);
+      }
+
+      .study-sheet.is-open {
+        transform: translateY(0);
+      }
+
       .overlay-footer {
         font-size: 0.58rem;
         letter-spacing: 0.16em;
@@ -540,7 +742,7 @@
   <canvas id="webgl-stage" aria-hidden="true"></canvas>
   <div class="ambient-vignette" aria-hidden="true"></div>
 
-  <div class="app-shell">
+  <div class="app-shell" id="appShell">
     <!-- Minimal Header with Bespoke KI Monogram -->
     <header class="topbar">
       <a href="#top" class="monogram" aria-label="KI Home">
@@ -578,6 +780,9 @@
             </svg>
           </button>
           <span class="action-caption" id="activeCode">PLATE 02 / 04</span>
+          <button class="inspect-pill" id="inspectStudyBtn" aria-expanded="false" aria-controls="studySheet">
+            INSPECT
+          </button>
         </div>
       </div>
       <div aria-hidden="true"></div>
@@ -588,7 +793,7 @@
       <div class="hairline-divider"></div>
       <div class="lookbook-section">
         <div class="lookbook-grid" id="lookbookGrid">
-          <article class="plate-item" data-index="0">
+          <article class="plate-item" data-index="0" role="button" tabindex="0" aria-pressed="false">
             <div class="plate-frame">
               <canvas class="plate-canvas" data-plate="0"></canvas>
             </div>
@@ -598,7 +803,7 @@
             </div>
           </article>
 
-          <article class="plate-item is-active" data-index="1">
+          <article class="plate-item is-active" data-index="1" role="button" tabindex="0" aria-pressed="true">
             <div class="plate-frame">
               <canvas class="plate-canvas" data-plate="1"></canvas>
             </div>
@@ -608,7 +813,7 @@
             </div>
           </article>
 
-          <article class="plate-item" data-index="2">
+          <article class="plate-item" data-index="2" role="button" tabindex="0" aria-pressed="false">
             <div class="plate-frame">
               <canvas class="plate-canvas" data-plate="2"></canvas>
             </div>
@@ -618,7 +823,7 @@
             </div>
           </article>
 
-          <article class="plate-item" data-index="3">
+          <article class="plate-item" data-index="3" role="button" tabindex="0" aria-pressed="false">
             <div class="plate-frame">
               <canvas class="plate-canvas" data-plate="3"></canvas>
             </div>
@@ -631,6 +836,54 @@
       </div>
     </section>
   </div>
+
+  <!-- Architectural Study Dossier Sheet -->
+  <aside class="study-sheet" id="studySheet" aria-hidden="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <span class="sheet-index" id="sheetIndex">STUDY DOSSIER — 02 / 04</span>
+      <button class="index-trigger" id="closeSheetBtn">CLOSE [×]</button>
+    </div>
+
+    <div class="sheet-body">
+      <div>
+        <h2 class="sheet-title" id="sheetTitle">EMERALD KNOT</h2>
+        <p class="sheet-subtitle" id="sheetSubtitle">Continuous Topology &amp; Refractive Attenuation</p>
+      </div>
+
+      <p class="sheet-note" id="sheetNote">
+        A closed (2,3) trefoil crystal structure exploring internal light attenuation through smoked emerald glass, framed by dual counter-rotating champagne gold orbital wires.
+      </p>
+
+      <dl class="sheet-specs" id="sheetSpecs">
+        <div class="spec-cell">
+          <dt>Geometry</dt>
+          <dd>TorusKnot (2,3) · 320×64</dd>
+        </div>
+        <div class="spec-cell">
+          <dt>Optical Index</dt>
+          <dd>IOR 1.56 · Transmission 0.72</dd>
+        </div>
+        <div class="spec-cell">
+          <dt>Primary Finish</dt>
+          <dd>Smoked Emerald #12543D</dd>
+        </div>
+        <div class="spec-cell">
+          <dt>Accent Alloy</dt>
+          <dd>Champagne Gold · M 0.92</dd>
+        </div>
+      </dl>
+
+      <p class="sheet-hint">Drag anywhere on stage to orbit 360°</p>
+    </div>
+
+    <div class="sheet-controls">
+      <button class="sheet-btn" id="resetOrbitBtn">RESET AXIS</button>
+      <div class="sheet-btn-group">
+        <button class="sheet-btn" id="sheetPrevBtn" aria-label="Previous Study">← PREV</button>
+        <button class="sheet-btn" id="sheetNextBtn" aria-label="Next Study">NEXT →</button>
+      </div>
+    </div>
+  </aside>
 
   <!-- Minimal Fullscreen Index Drawer -->
   <aside class="overlay-drawer" id="drawer" aria-hidden="true">
@@ -665,35 +918,104 @@
     import * as THREE from "three";
 
     /* -----------------------------------------------------------
-       1. STUDY METADATA (GROUNDED & SYNCHRONIZED WITH 3D MODELS)
+       1. STUDY METADATA & ARCHITECTURAL SPECIFICATIONS
     ----------------------------------------------------------- */
     const studies = [
       {
         code: "PLATE 01 / 04",
-        caption: "01 — Warm Ivory Limestone Arch & Suspended Gold Ring"
+        dossierCode: "STUDY DOSSIER — 01 / 04",
+        title: "IVORY ARCH",
+        subtitle: "Threshold Proportion & Suspended Equilibrium",
+        caption: "01 — Warm Ivory Limestone Arch & Suspended Gold Ring",
+        note: "An architectural portal in matte warm ivory limestone framing negative space. A slender champagne gold ring pivots along the central vertical axis, balancing static mass against rotational motion.",
+        specs: [
+          { label: "Geometry", value: "Monolithic Arch + Torus Crown" },
+          { label: "Surface Roughness", value: "Limestone R 0.36 · Gold R 0.17" },
+          { label: "Primary Finish", value: "Warm Ivory #FFF5E1" },
+          { label: "Accent Alloy", value: "Champagne Gold · M 0.92" }
+        ]
       },
       {
         code: "PLATE 02 / 04",
-        caption: "02 — Smoked Emerald Crystal Knot & Orbital Gold Wire"
+        dossierCode: "STUDY DOSSIER — 02 / 04",
+        title: "EMERALD KNOT",
+        subtitle: "Continuous Topology & Refractive Attenuation",
+        caption: "02 — Smoked Emerald Crystal Knot & Orbital Gold Wire",
+        note: "A closed (2,3) trefoil crystal structure exploring internal light attenuation through smoked emerald glass, framed by dual counter-rotating champagne gold orbital wires.",
+        specs: [
+          { label: "Geometry", value: "TorusKnot (2,3) · 320×64" },
+          { label: "Optical Index", value: "IOR 1.56 · Transmission 0.72" },
+          { label: "Primary Finish", value: "Smoked Emerald #12543D" },
+          { label: "Accent Alloy", value: "Champagne Gold · M 0.92" }
+        ]
       },
       {
         code: "PLATE 03 / 04",
-        caption: "03 — Brushed Champagne Gold Sphere on Ivory Plinth"
+        dossierCode: "STUDY DOSSIER — 03 / 04",
+        title: "SOLAR ORB",
+        subtitle: "Vertical Mass & Specular Anisotropy",
+        caption: "03 — Brushed Champagne Gold Sphere on Ivory Plinth",
+        note: "A high-metalness brushed champagne gold sphere levitating over a chamfered ivory pedestal separated by a razor-thin metallic collar, isolating specular horizon reflections.",
+        specs: [
+          { label: "Geometry", value: "72-Segment Sphere + Plinth" },
+          { label: "Surface Roughness", value: "Brushed Gold R 0.17 · M 0.92" },
+          { label: "Primary Finish", value: "Champagne Gold #E2B862" },
+          { label: "Base Material", value: "Warm Ivory #FFF5E1" }
+        ]
       },
       {
         code: "PLATE 04 / 04",
-        caption: "04 — Layered Emerald Glass Rings & Luminous Ivory Core"
+        dossierCode: "STUDY DOSSIER — 04 / 04",
+        title: "NOCTURNE",
+        subtitle: "Concentric Refraction & Luminous Core",
+        caption: "04 — Layered Emerald Glass Rings & Luminous Ivory Core",
+        note: "Three nested orbital planes: an outer smoked emerald crystal torus, an inclined champagne gold meridian ring, and a central matte warm ivory sphere acting as a focal anchor.",
+        specs: [
+          { label: "Geometry", value: "Concentric Dual Torus + Core" },
+          { label: "Optical Index", value: "IOR 1.56 · Clearcoat 1.0" },
+          { label: "Outer Ring", value: "Smoked Emerald #12543D" },
+          { label: "Core Finish", value: "Warm Ivory #FFF5E1" }
+        ]
       }
     ];
 
     let activeIndex = 1;
+    let isSheetOpen = false;
     const pointerTarget = new THREE.Vector2(0, 0);
     const pointerCurrent = new THREE.Vector2(0, 0);
+    const orbitTarget = new THREE.Vector2(0, 0);
+    const orbitCurrent = new THREE.Vector2(0, 0);
 
     const cards = document.querySelectorAll(".plate-item");
     const captionEl = document.getElementById("activeCaption");
     const codeEl = document.getElementById("activeCode");
+    const inspectBtn = document.getElementById("inspectStudyBtn");
+    const studySheet = document.getElementById("studySheet");
+    const sheetIndexEl = document.getElementById("sheetIndex");
+    const sheetTitleEl = document.getElementById("sheetTitle");
+    const sheetSubtitleEl = document.getElementById("sheetSubtitle");
+    const sheetNoteEl = document.getElementById("sheetNote");
+    const sheetSpecsEl = document.getElementById("sheetSpecs");
     let captionTimer = null;
+
+    function syncSheetContent(index) {
+      const item = studies[index];
+      sheetIndexEl.textContent = item.dossierCode;
+      sheetTitleEl.textContent = item.title;
+      sheetSubtitleEl.textContent = item.subtitle;
+      sheetNoteEl.textContent = item.note;
+      sheetSpecsEl.innerHTML = item.specs
+        .map(
+          (spec) => `
+            <div class="spec-cell">
+              <dt>${spec.label}</dt>
+              <dd>${spec.value}</dd>
+            </div>
+          `
+        )
+        .join("");
+    }
+    syncSheetContent(activeIndex);
 
     /* -----------------------------------------------------------
        2. STUDIO DOME ENVIRONMENT MAP (PMREM)
@@ -882,8 +1204,6 @@
         alpha: true,
         powerPreference: "high-performance"
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.25;
 
@@ -942,26 +1262,49 @@
       const particles = new THREE.Points(particleGeo, particleMat);
       scene.add(particles);
 
+      /* Mathematical Frustum-Aware Framing (Zero Right-Edge Clipping on 360px+) */
+      const MAX_STUDY_RADIUS = 1.72;
       function layoutSculpture() {
         const w = window.innerWidth;
         const h = window.innerHeight;
+        const isMobile = w <= 600;
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+        if ("transmissionResolutionScale" in renderer) {
+          renderer.transmissionResolutionScale = isMobile ? 0.5 : 1.0;
+        }
+
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
 
-        if (w <= 600) {
-          stageRoot.position.set(1.18, 0.42, 0);
-          stageRoot.scale.setScalar(0.62);
+        const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+        const halfW = halfH * camera.aspect;
+
+        if (isMobile) {
+          const scale = Math.min(0.46, (halfW * 0.64) / MAX_STUDY_RADIUS);
+          const safeRightEdge = halfW * 0.94;
+          const targetX = Math.min(0.42, safeRightEdge - MAX_STUDY_RADIUS * scale);
+          const targetY = isSheetOpen ? 0.88 : 0.58;
+          stageRoot.position.set(Math.max(0.18, targetX), targetY, 0);
+          stageRoot.scale.setScalar(scale);
         } else if (w <= 900) {
-          stageRoot.position.set(1.42, 0.32, 0);
-          stageRoot.scale.setScalar(0.75);
+          const scale = Math.min(0.72, (halfW * 0.56) / MAX_STUDY_RADIUS);
+          const safeRightEdge = halfW * 0.94;
+          const targetX = Math.min(1.05, safeRightEdge - MAX_STUDY_RADIUS * scale);
+          stageRoot.position.set(targetX, 0.34, 0);
+          stageRoot.scale.setScalar(scale);
         } else {
-          stageRoot.position.set(2.05, 0.22, 0);
-          stageRoot.scale.setScalar(1.0);
+          const scale = Math.min(1.0, (halfW * 0.48) / MAX_STUDY_RADIUS);
+          const safeRightEdge = halfW * 0.94;
+          const targetX = Math.min(2.05, safeRightEdge - MAX_STUDY_RADIUS * scale);
+          stageRoot.position.set(targetX, 0.22, 0);
+          stageRoot.scale.setScalar(scale);
         }
       }
       layoutSculpture();
       window.addEventListener("resize", layoutSculpture);
+      window.addEventListener("orientationchange", layoutSculpture);
 
       // Render 480x300 Lookbook Plate Thumbnails & Dispose Offscreen WebGL Context Immediately
       function renderLookbookThumbnails() {
@@ -1025,15 +1368,33 @@
       }
       renderLookbookThumbnails();
 
-      // 60fps Animation Loop with Smooth Model Transitions
-      const clock = new THREE.Clock();
-      function animate() {
+      // 60fps Animation Loop with Visibility Pause & Reduced-Motion Support
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let elapsedTotal = 0;
+      let lastFrameTime = performance.now();
+      let isPageHidden = document.hidden;
+
+      document.addEventListener("visibilitychange", () => {
+        isPageHidden = document.hidden;
+        if (!isPageHidden) {
+          lastFrameTime = performance.now();
+        }
+      });
+
+      function animate(now) {
         requestAnimationFrame(animate);
-        const elapsed = clock.getElapsedTime();
+        if (isPageHidden) return;
+
+        const dt = Math.min((now - lastFrameTime) * 0.001, 0.05);
+        lastFrameTime = now;
+        const motionFactor = prefersReducedMotion.matches ? 0.2 : 1.0;
+        elapsedTotal += dt * motionFactor;
 
         pointerCurrent.lerp(pointerTarget, 0.055);
-        stageRoot.rotation.y = pointerCurrent.x * 0.45;
-        stageRoot.rotation.x = -pointerCurrent.y * 0.28;
+        orbitCurrent.lerp(orbitTarget, 0.085);
+
+        stageRoot.rotation.y = pointerCurrent.x * 0.35 + orbitCurrent.x;
+        stageRoot.rotation.x = THREE.MathUtils.clamp(-pointerCurrent.y * 0.22 + orbitCurrent.y, -1.15, 1.15);
 
         for (let i = 0; i < studyGroups.length; i++) {
           const targetS = i === activeIndex ? 1.0 : 0.001;
@@ -1044,50 +1405,57 @@
 
           if (grp.visible) {
             if (i === 0) {
-              grp.rotation.y = Math.sin(elapsed * 0.35) * 0.24;
+              grp.rotation.y = Math.sin(elapsedTotal * 0.35) * 0.24;
               const ring = grp.getObjectByName("innerRing");
-              if (ring) ring.rotation.y = elapsed * 0.55;
+              if (ring) ring.rotation.y = elapsedTotal * 0.55;
             } else if (i === 1) {
               const knot = grp.getObjectByName("mainKnot");
               const hOut = grp.getObjectByName("haloOuter");
               const hIn = grp.getObjectByName("haloInner");
               if (knot) {
-                knot.rotation.y = elapsed * 0.24;
-                knot.rotation.x = Math.sin(elapsed * 0.2) * 0.22;
+                knot.rotation.y = elapsedTotal * 0.24;
+                knot.rotation.x = Math.sin(elapsedTotal * 0.2) * 0.22;
               }
-              if (hOut) hOut.rotation.z = elapsed * 0.16;
-              if (hIn) hIn.rotation.z = -elapsed * 0.22;
+              if (hOut) hOut.rotation.z = elapsedTotal * 0.16;
+              if (hIn) hIn.rotation.z = -elapsedTotal * 0.22;
             } else if (i === 2) {
-              grp.rotation.y = elapsed * 0.22;
+              grp.rotation.y = elapsedTotal * 0.22;
               const sphere = grp.getObjectByName("solarSphere");
-              if (sphere) sphere.position.y = 0.46 + Math.sin(elapsed * 1.1) * 0.045;
+              if (sphere) sphere.position.y = 0.46 + Math.sin(elapsedTotal * 1.1) * 0.045;
             } else if (i === 3) {
               const outer = grp.getObjectByName("outerCrystal");
               const mid = grp.getObjectByName("midGold");
               if (outer) {
-                outer.rotation.y = elapsed * 0.22;
-                outer.rotation.z = 0.15 + Math.sin(elapsed * 0.3) * 0.12;
+                outer.rotation.y = elapsedTotal * 0.22;
+                outer.rotation.z = 0.15 + Math.sin(elapsedTotal * 0.3) * 0.12;
               }
-              if (mid) mid.rotation.y = -elapsed * 0.34;
+              if (mid) mid.rotation.y = -elapsedTotal * 0.34;
             }
           }
         }
 
-        particles.rotation.y = -elapsed * 0.025 + pointerCurrent.x * 0.06;
+        particles.rotation.y = -elapsedTotal * 0.025 + pointerCurrent.x * 0.06;
         renderer.render(scene, camera);
       }
-      animate();
+      requestAnimationFrame(animate);
+
+      // Expose layout hook for Study Sheet mobile framing adjustment
+      window.__relayoutStage = layoutSculpture;
     } catch (err) {
       console.warn("WebGL unavailable, running static studio backdrop:", err);
     }
 
     /* -----------------------------------------------------------
-       5. INTERACTIVE CONTROLS, TOUCH SWIPE & DRAWER NAVIGATION
+       5. INTERACTIVE CONTROLS, 360° ORBIT DRAG & DRAWERS
     ----------------------------------------------------------- */
     function selectStudy(index) {
       if (index === activeIndex) return;
       activeIndex = index;
-      cards.forEach((c, idx) => c.classList.toggle("is-active", idx === index));
+      cards.forEach((c, idx) => {
+        const active = idx === index;
+        c.classList.toggle("is-active", active);
+        c.setAttribute("aria-pressed", String(active));
+      });
 
       captionEl.classList.add("is-fading");
       clearTimeout(captionTimer);
@@ -1097,14 +1465,45 @@
       }, 140);
 
       codeEl.textContent = studies[index].code;
+      syncSheetContent(index);
     }
 
     cards.forEach((card) => {
-      card.addEventListener("click", () => selectStudy(Number(card.dataset.index)));
-      card.addEventListener("mouseenter", () => selectStudy(Number(card.dataset.index)));
+      const idx = Number(card.dataset.index);
+      card.addEventListener("click", () => selectStudy(idx));
+      card.addEventListener("mouseenter", () => selectStudy(idx));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectStudy(idx);
+        }
+      });
     });
 
     document.getElementById("cycleShaderBtn").addEventListener("click", () => {
+      selectStudy((activeIndex + 1) % studies.length);
+    });
+
+    function setStudySheet(open) {
+      isSheetOpen = open;
+      studySheet.classList.toggle("is-open", open);
+      studySheet.setAttribute("aria-hidden", String(!open));
+      inspectBtn.setAttribute("aria-expanded", String(open));
+      if (typeof window.__relayoutStage === "function") {
+        window.__relayoutStage();
+      }
+    }
+
+    inspectBtn.addEventListener("click", () => setStudySheet(!isSheetOpen));
+    document.getElementById("closeSheetBtn").addEventListener("click", () => setStudySheet(false));
+    document.getElementById("resetOrbitBtn").addEventListener("click", () => {
+      orbitTarget.set(0, 0);
+      pointerTarget.set(0, 0);
+    });
+    document.getElementById("sheetPrevBtn").addEventListener("click", () => {
+      selectStudy((activeIndex - 1 + studies.length) % studies.length);
+    });
+    document.getElementById("sheetNextBtn").addEventListener("click", () => {
       selectStudy((activeIndex + 1) % studies.length);
     });
 
@@ -1113,33 +1512,62 @@
       pointerTarget.y = -(clientY / window.innerHeight) * 2 + 1;
     }
 
-    window.addEventListener("pointermove", (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+    // Desktop & Touch 360° Drag-to-Orbit + Mobile Horizontal Plate Swipe
+    const appShell = document.getElementById("appShell");
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragStartTime = 0;
+    let orbitOriginX = 0;
+    let orbitOriginY = 0;
+    let activePointerType = "mouse";
 
-    // Mobile touch parallax + horizontal swipe to switch studies
-    let touchStartX = 0;
-    let touchStartY = 0;
-    window.addEventListener("touchstart", (e) => {
-      if (e.touches.length > 0) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }
+    window.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, a, .plate-item, .overlay-drawer, .study-sheet")) return;
+      isDragging = true;
+      activePointerType = e.pointerType || "mouse";
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragStartTime = performance.now();
+      orbitOriginX = orbitTarget.x;
+      orbitOriginY = orbitTarget.y;
+      appShell.classList.add("is-dragging");
     }, { passive: true });
 
-    window.addEventListener("touchmove", (e) => {
-      if (e.touches.length > 0) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
+    window.addEventListener("pointermove", (e) => {
+      updatePointer(e.clientX, e.clientY);
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      orbitTarget.x = orbitOriginX + (dx / window.innerWidth) * Math.PI * 2.2;
+      orbitTarget.y = THREE.MathUtils.clamp(
+        orbitOriginY + (dy / window.innerHeight) * Math.PI * 1.4,
+        -1.15,
+        1.15
+      );
     }, { passive: true });
 
-    window.addEventListener("touchend", (e) => {
-      if (e.changedTouches.length > 0) {
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      appShell.classList.remove("is-dragging");
+
+      if (activePointerType === "touch" && !isSheetOpen && e) {
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        const elapsedMs = performance.now() - dragStartTime;
+        if (elapsedMs < 360 && Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+          orbitTarget.set(orbitOriginX, orbitOriginY);
           if (dx < 0) selectStudy((activeIndex + 1) % studies.length);
           else selectStudy((activeIndex - 1 + studies.length) % studies.length);
         }
       }
+    }
+
+    window.addEventListener("pointerup", endDrag, { passive: true });
+    window.addEventListener("pointercancel", () => {
+      isDragging = false;
+      appShell.classList.remove("is-dragging");
     }, { passive: true });
 
     // Magnetic Button Micro-Interaction
@@ -1159,6 +1587,7 @@
     function setDrawer(open) {
       drawer.classList.toggle("is-open", open);
       drawer.setAttribute("aria-hidden", String(!open));
+      if (open && isSheetOpen) setStudySheet(false);
     }
 
     document.getElementById("openDrawer").addEventListener("click", () => setDrawer(true));
@@ -1172,8 +1601,9 @@
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-        setDrawer(false);
+      if (e.key === "Escape") {
+        if (drawer.classList.contains("is-open")) setDrawer(false);
+        else if (isSheetOpen) setStudySheet(false);
       } else if (e.key === "ArrowRight") {
         selectStudy((activeIndex + 1) % studies.length);
       } else if (e.key === "ArrowLeft") {
