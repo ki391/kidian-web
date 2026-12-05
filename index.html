@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>KI</title>
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="KI — Bronze and Time. Interactive WebGL sculpture and digital exhibition." />
+  <title>KI — Bronze and Time</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080605'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23e89b54' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff6ed' font-family='Georgia,serif' font-size='26' letter-spacing='2'%3EKI%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&display=swap" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap');
-
     :root {
       --pad-x: 60px;
       --header-h: 74px;
@@ -34,6 +38,7 @@
       font-family: 'Outfit', sans-serif;
       color: #ffffff;
       overflow-x: hidden;
+      -webkit-user-select: none;
       user-select: none;
     }
 
@@ -51,6 +56,20 @@
       z-index: 1;
       outline: none;
       display: block;
+      background: radial-gradient(circle at 50% 45%, #1d1108 0%, #050403 65%, #000000 100%);
+    }
+
+    /* Keyboard Focus Ring */
+    a:focus-visible,
+    .story-dash:focus-visible {
+      outline: 1.5px solid #e89b54;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .contact-btn:focus-visible {
+      outline: 2px solid #e89b54;
+      outline-offset: 3px;
+      border-radius: 999px;
     }
 
     /* Subtle Loader Indicator */
@@ -93,6 +112,49 @@
       50% { opacity: 1; transform: scale(1.15); }
     }
 
+    /* Editorial Scroll Cue */
+    .scroll-cue {
+      position: fixed;
+      right: var(--pad-x);
+      bottom: 34px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 9.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255, 246, 237, 0.55);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .scroll-cue.hidden {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .scroll-cue-line {
+      width: 28px;
+      height: 1px;
+      background: rgba(255, 246, 237, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-cue-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: #fff6ed;
+      animation: scrollSweep 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @keyframes scrollSweep {
+      0% { left: -100%; }
+      50% { left: 0%; }
+      100% { left: 100%; }
+    }
+
     /* Custom Cursor — Desktop Pointer Devices Only */
     .cursor-inner,
     .cursor-outer {
@@ -115,7 +177,8 @@
         transform: translate(-50%, -50%);
         pointer-events: none;
         z-index: 9999;
-        transition: transform 0.15s ease, background 0.3s ease;
+        opacity: 0;
+        transition: opacity 0.25s ease, transform 0.15s ease, background 0.3s ease;
       }
       .cursor-outer {
         display: block;
@@ -129,10 +192,16 @@
         transform: translate(-50%, -50%);
         pointer-events: none;
         z-index: 9998;
-        transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity: 0;
+        transition: opacity 0.25s ease,
+                    width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
                     height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
                     border-color 0.3s ease,
                     background 0.3s ease;
+      }
+      .cursor-inner.visible,
+      .cursor-outer.visible {
+        opacity: 1;
       }
       .cursor-outer.hovering {
         width: 62px;
@@ -266,6 +335,9 @@
     .slide.active {
       opacity: 1;
       visibility: visible;
+    }
+    .slide.active .slide-title,
+    .slide.active .slide-desc {
       pointer-events: auto;
     }
 
@@ -276,11 +348,13 @@
     }
     #slide-1 .slide-title {
       margin-left: var(--pad-x);
+      width: fit-content;
     }
     #slide-1 .desc-row {
       position: relative;
       display: flex;
       width: 100%;
+      pointer-events: none;
     }
     #slide-1 .col-1 {
       margin-left: var(--pad-x);
@@ -329,6 +403,7 @@
 
     #slide-2 .slide-title {
       margin-left: calc(25vw + 40px);
+      width: fit-content;
     }
     #slide-2 .slide-desc {
       margin-left: calc(50vw + 20px);
@@ -364,6 +439,7 @@
       font-weight: 300;
       color: #d8dce3;
       letter-spacing: 0.4px;
+      -webkit-user-select: text;
       user-select: text;
       opacity: 0;
       transform: translateY(26px);
@@ -500,7 +576,6 @@
         --header-h: 92px;
       }
 
-      /* Bottom readability gradient scrim for mobile portrait */
       .cinematic-container::after {
         content: '';
         position: fixed;
@@ -555,7 +630,6 @@
         height: 2.5px;
       }
 
-      /* All slides cleanly anchored in lower stage with full width */
       .slide {
         left: var(--pad-x) !important;
         right: var(--pad-x) !important;
@@ -597,7 +671,6 @@
         width: clamp(104px, 31vw, 138px);
       }
 
-      /* Hide middle vertical grid lines on mobile to avoid visual clutter */
       .grid-line:nth-child(2),
       .grid-line:nth-child(3),
       .grid-line:nth-child(4) {
@@ -611,6 +684,101 @@
       .story-dash {
         height: 26px;
       }
+
+      .scroll-cue {
+        right: var(--pad-x);
+        top: calc(var(--header-h) + 16px);
+        bottom: auto;
+      }
+    }
+
+    /* Short Landscape Viewports (<= 540px height) */
+    @media (max-height: 540px) and (orientation: landscape) {
+      :root {
+        --pad-x: 28px;
+        --header-h: 54px;
+      }
+
+      .cinematic-container::after {
+        display: none;
+      }
+
+      .main-header {
+        flex-wrap: nowrap;
+        height: var(--header-h);
+        padding: 8px 0;
+      }
+      .header-nav {
+        width: auto;
+        border-top: none;
+        padding-top: 0;
+        gap: 14px;
+      }
+      .contact-btn {
+        padding: 7px 16px;
+        font-size: 9.5px;
+      }
+
+      .slide {
+        bottom: 7%;
+        left: var(--pad-x) !important;
+        right: auto !important;
+        width: 55vw !important;
+        max-width: 500px !important;
+        z-index: 12;
+      }
+
+      .slide-title {
+        font-size: clamp(30px, 5vw, 46px);
+        line-height: 0.98;
+        margin-left: 0 !important;
+        margin-bottom: 10px;
+      }
+      .slide-title br {
+        display: none;
+      }
+
+      #slide-1 .desc-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+      #slide-1 .col-1,
+      #slide-1 .col-2,
+      #slide-2 .slide-desc,
+      #slide-3 .slide-desc,
+      #slide-4 .slide-desc {
+        position: static !important;
+        left: auto !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+      #slide-1 .col-2 {
+        display: none;
+      }
+
+      #slide-2-img {
+        top: calc(var(--header-h) + 14px);
+        left: auto;
+        right: calc(var(--pad-x) + 28px);
+        width: clamp(92px, 24vh, 130px);
+      }
+
+      .story-dashes {
+        top: 52%;
+        gap: 6px;
+      }
+      .story-dash {
+        height: 22px;
+      }
+
+      .scroll-cue {
+        right: calc(var(--pad-x) + 24px);
+        bottom: 18px;
+        top: auto;
+      }
     }
 
     /* Reduced Motion Accessibility */
@@ -622,6 +790,10 @@
         transition: none !important;
         transform: none !important;
         filter: none !important;
+      }
+      .scroll-cue-line::after,
+      .loader-dot {
+        animation: none !important;
       }
     }
   </style>
@@ -641,6 +813,11 @@
   <div class="loader-pill" id="loader-pill">
     <span class="loader-dot"></span>
     <span>Casting Bronze</span>
+  </div>
+
+  <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <span class="scroll-cue-line"></span>
   </div>
 
   <div class="cinematic-container">
@@ -687,7 +864,7 @@
   </div>
 
   <div class="slide-image-mask" id="slide-2-img">
-    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/laocoon-59f84455c6/1.png" alt="Editorial Concept">
+    <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/laocoon-59f84455c6/1.png" alt="Editorial Concept" decoding="async" onerror="this.parentElement.style.display='none'">
   </div>
 
   <div class="grid-horizontal-line"></div>
@@ -699,11 +876,11 @@
     <div class="grid-line story-progress-container">
       <div class="grid-dot top"></div>
       <div class="grid-dot bottom"></div>
-      <div class="story-dashes">
-        <div class="story-dash" data-index="0" title="Bronze"><div class="story-dash-fill" id="dash-fill-1"></div></div>
-        <div class="story-dash" data-index="1" title="Marble"><div class="story-dash-fill" id="dash-fill-2"></div></div>
-        <div class="story-dash" data-index="2" title="Fluid"><div class="story-dash-fill" id="dash-fill-3"></div></div>
-        <div class="story-dash" data-index="3" title="Digital"><div class="story-dash-fill" id="dash-fill-4"></div></div>
+      <div class="story-dashes" role="group" aria-label="Story progress">
+        <div class="story-dash" data-index="0" role="button" tabindex="0" aria-label="Chapter 1: Bronze" title="Bronze"><div class="story-dash-fill" id="dash-fill-1"></div></div>
+        <div class="story-dash" data-index="1" role="button" tabindex="0" aria-label="Chapter 2: Marble" title="Marble"><div class="story-dash-fill" id="dash-fill-2"></div></div>
+        <div class="story-dash" data-index="2" role="button" tabindex="0" aria-label="Chapter 3: Fluid" title="Fluid"><div class="story-dash-fill" id="dash-fill-3"></div></div>
+        <div class="story-dash" data-index="3" role="button" tabindex="0" aria-label="Chapter 4: Digital" title="Digital"><div class="story-dash-fill" id="dash-fill-4"></div></div>
       </div>
     </div>
   </div>
@@ -723,10 +900,13 @@
     let mixer;
     const clock = new THREE.Clock();
     let currentScroll = 0;
+    let rafId = null;
+    let isPageVisible = !document.hidden;
 
     let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0;
     let cursorX = window.innerWidth / 2, cursorY = window.innerHeight / 2;
     let outerCursorX = window.innerWidth / 2, outerCursorY = window.innerHeight / 2;
+    let cursorInitialized = false;
 
     let bgMaterial;
     const shaderUniforms = {
@@ -742,12 +922,18 @@
 
     const sizes = { width: window.innerWidth, height: window.innerHeight };
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mqShortLandscape = window.matchMedia('(max-height: 540px) and (orientation: landscape)');
+    const mqMobilePortrait = window.matchMedia('(max-width: 768px)');
 
-    function isMobileViewport() {
-      return window.innerWidth <= 768;
+    function isShortLandscape() {
+      return mqShortLandscape.matches;
     }
 
-    /* Studio PBR Environment Map so metallic bronze reflects warm copper & cool rim tones */
+    function isMobileViewport() {
+      return mqMobilePortrait.matches && !mqShortLandscape.matches;
+    }
+
+    /* Studio PBR Environment Map with Clean GPU Disposal */
     function createBronzeStudioEnvironment(renderer) {
       const pmremGenerator = new THREE.PMREMGenerator(renderer);
       pmremGenerator.compileEquirectangularShader();
@@ -755,46 +941,30 @@
       const envScene = new THREE.Scene();
       envScene.background = new THREE.Color('#090706');
 
-      const panelGeo = new THREE.PlaneGeometry(12, 12);
+      const disposables = [];
+      function addLightPanel(width, height, color, pos, lookAtTarget, rotX = null) {
+        const geo = new THREE.PlaneGeometry(width, height);
+        const mat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(pos);
+        if (rotX !== null) {
+          mesh.rotation.x = rotX;
+        } else if (lookAtTarget) {
+          mesh.lookAt(lookAtTarget);
+        }
+        envScene.add(mesh);
+        disposables.push(geo, mat);
+      }
 
-      // Warm golden-copper key softbox (upper-right)
-      const warmPanel = new THREE.Mesh(
-        panelGeo,
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.55, 0.85), side: THREE.DoubleSide })
-      );
-      warmPanel.position.set(6, 6, 5);
-      warmPanel.lookAt(0, 0, 0);
-      envScene.add(warmPanel);
-
-      // Cool sapphire rim softbox (rear-left)
-      const coolPanel = new THREE.Mesh(
-        panelGeo,
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 1.45, 2.2), side: THREE.DoubleSide })
-      );
-      coolPanel.position.set(-7, 4, -6);
-      coolPanel.lookAt(0, 0, 0);
-      envScene.add(coolPanel);
-
-      // Subtle warm amber floor bounce so underside bronze never turns dead black
-      const floorBounce = new THREE.Mesh(
-        new THREE.PlaneGeometry(20, 20),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(0.42, 0.24, 0.12), side: THREE.DoubleSide })
-      );
-      floorBounce.position.set(0, -6, 0);
-      floorBounce.rotation.x = -Math.PI / 2;
-      envScene.add(floorBounce);
-
-      // Soft front-left fill strip
-      const frontFill = new THREE.Mesh(
-        new THREE.PlaneGeometry(10, 6),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(0.65, 0.45, 0.30), side: THREE.DoubleSide })
-      );
-      frontFill.position.set(-4, 0, 7);
-      frontFill.lookAt(0, 0, 0);
-      envScene.add(frontFill);
+      const origin = new THREE.Vector3(0, 0, 0);
+      addLightPanel(12, 12, new THREE.Color(2.4, 1.55, 0.85), new THREE.Vector3(6, 6, 5), origin);
+      addLightPanel(12, 12, new THREE.Color(0.85, 1.45, 2.2), new THREE.Vector3(-7, 4, -6), origin);
+      addLightPanel(20, 20, new THREE.Color(0.42, 0.24, 0.12), new THREE.Vector3(0, -6, 0), null, -Math.PI / 2);
+      addLightPanel(10, 6,  new THREE.Color(0.65, 0.45, 0.30), new THREE.Vector3(-4, 0, 7), origin);
 
       const rt = pmremGenerator.fromScene(envScene, 0.04);
       pmremGenerator.dispose();
+      disposables.forEach((item) => item.dispose());
       return rt;
     }
 
@@ -862,7 +1032,32 @@
 
     function updateModelVerticalStance() {
       if (!modelPivot) return;
-      modelPivot.position.y = isMobileViewport() ? 0.18 : -0.35;
+      if (isShortLandscape()) {
+        modelPivot.position.y = -0.18;
+      } else if (isMobileViewport()) {
+        modelPivot.position.y = 0.18;
+      } else {
+        modelPivot.position.y = -0.35;
+      }
+    }
+
+    function createFallbackSculpture() {
+      modelPivot = new THREE.Group();
+      scene.add(modelPivot);
+
+      const fallbackGeo = new THREE.TorusKnotGeometry(0.95, 0.32, 180, 32, 2, 3);
+      const fallbackMat = new THREE.MeshStandardMaterial({
+        color: '#b87a46',
+        roughness: 0.36,
+        metalness: 0.92,
+        envMapIntensity: 1.0
+      });
+      const fallbackMesh = new THREE.Mesh(fallbackGeo, fallbackMat);
+      fallbackMesh.castShadow = true;
+      fallbackMesh.receiveShadow = true;
+      modelPivot.add(fallbackMesh);
+
+      updateModelVerticalStance();
     }
 
     function loadModel() {
@@ -919,10 +1114,11 @@
           if (loaderPill) loaderPill.classList.add('hidden');
         },
         undefined,
-        (error) => {
-          console.error('Error loading bronze horse model:', error);
+        () => {
+          createFallbackSculpture();
           if (loaderPill) {
-            loaderPill.innerHTML = '<span class="loader-dot"></span><span>Sculpture Offline</span>';
+            loaderPill.innerHTML = '<span class="loader-dot"></span><span>Bronze Form Active</span>';
+            setTimeout(() => loaderPill.classList.add('hidden'), 1400);
           }
         }
       );
@@ -944,16 +1140,8 @@
         uniform vec2 uMouse;
         uniform float uScroll;
 
-        float hash(float n) { return fract(sin(n) * 43758.5453123); }
-        float noise(in vec3 x) {
-          vec3 p = floor(x);
-          vec3 f = fract(x);
-          f = f*f*(3.0-2.0*f);
-          float n = p.x + p.y*57.0 + 113.0*p.z;
-          return mix(mix(mix(hash(n+  0.0), hash(n+  1.0), f.x),
-                         mix(hash(n+ 57.0), hash(n+ 58.0), f.x), f.y),
-                     mix(mix(hash(n+113.0), hash(n+114.0), f.x),
-                         mix(hash(n+170.0), hash(n+171.0), f.x), f.y), f.z);
+        float screenDither(vec2 coord) {
+          return (fract(sin(dot(coord, vec2(12.9898, 78.233))) * 43758.5453123) - 0.5) / 255.0;
         }
 
         void main() {
@@ -1021,8 +1209,9 @@
 
           float vignette = 1.0 - dot(uv, uv) * 0.12;
           color *= vignette;
+          color += screenDither(gl_FragCoord.xy);
 
-          gl_FragColor = vec4(color, 1.0);
+          gl_FragColor = vec4(max(color, 0.0), 1.0);
         }
       `;
 
@@ -1043,13 +1232,13 @@
 
     function computeCameraPose(scroll) {
       const mobile = isMobileViewport();
+      const shortLandscape = isShortLandscape();
       const aspect = sizes.width / Math.max(sizes.height, 1);
 
       const phi = scroll * Math.PI * 2.0;
       const y = (mobile ? 0.42 : 0.35) + Math.sin(scroll * Math.PI) * 0.75;
 
-      // Pull camera slightly back on narrow portrait screens so the entire statue stays framed
-      const baseRadius = mobile ? 5.65 : (aspect < 1.2 ? 4.85 : 4.2);
+      const baseRadius = shortLandscape ? 4.4 : (mobile ? 5.65 : (aspect < 1.2 ? 4.85 : 4.2));
       const radius = baseRadius - Math.sin(scroll * Math.PI) * 0.55;
 
       const x = radius * Math.sin(phi);
@@ -1057,7 +1246,7 @@
 
       const transitionProgress = Math.min(1.0, scroll / 0.26);
       const easeFactor = (Math.cos(transitionProgress * Math.PI) + 1.0) * 0.5;
-      const lookAtXOffset = mobile ? 0.0 : (-0.9 * easeFactor);
+      const lookAtXOffset = shortLandscape ? -0.85 : (mobile ? 0.0 : (-0.9 * easeFactor));
       const lookAtY = mobile ? -0.18 : -0.15;
 
       return {
@@ -1069,41 +1258,61 @@
     function onWindowResize() {
       sizes.width = window.innerWidth;
       sizes.height = window.innerHeight;
-      camera.aspect = sizes.width / sizes.height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(sizes.width, sizes.height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      if (camera && renderer) {
+        camera.aspect = sizes.width / sizes.height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(sizes.width, sizes.height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      }
       if (shaderUniforms) {
         shaderUniforms.uResolution.value.set(sizes.width, sizes.height);
       }
       updateModelVerticalStance();
     }
 
-    /* Desktop Mouse & Cursor Tracking */
     window.addEventListener('mousemove', (event) => {
       cursorX = event.clientX;
       cursorY = event.clientY;
       const cursorInner = document.querySelector('.cursor-inner');
+      const cursorOuter = document.querySelector('.cursor-outer');
+
+      if (!cursorInitialized) {
+        outerCursorX = cursorX;
+        outerCursorY = cursorY;
+        cursorInitialized = true;
+      }
+
       if (cursorInner) {
         cursorInner.style.left = `${cursorX}px`;
         cursorInner.style.top = `${cursorY}px`;
+        cursorInner.classList.add('visible');
       }
+      if (cursorOuter) {
+        cursorOuter.classList.add('visible');
+      }
+
       targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
       targetMouseY = (event.clientY / window.innerHeight) * 2 - 1;
     }, { passive: true });
 
-    /* Interactive Cursor Hover State */
+    document.addEventListener('mouseleave', () => {
+      const cursorInner = document.querySelector('.cursor-inner');
+      const cursorOuter = document.querySelector('.cursor-outer');
+      if (cursorInner) cursorInner.classList.remove('visible');
+      if (cursorOuter) cursorOuter.classList.remove('visible');
+      cursorInitialized = false;
+    });
+
     function setupCursorHover() {
       const outer = document.querySelector('.cursor-outer');
       if (!outer) return;
-      const interactives = document.querySelectorAll('a, button, .story-dash');
+      const interactives = document.querySelectorAll('a, .story-dash');
       interactives.forEach((el) => {
         el.addEventListener('mouseenter', () => outer.classList.add('hovering'));
         el.addEventListener('mouseleave', () => outer.classList.remove('hovering'));
       });
     }
 
-    /* Subtle Touch Parallax on Mobile */
     window.addEventListener('touchmove', (event) => {
       if (event.touches && event.touches.length > 0) {
         const touch = event.touches[0];
@@ -1112,9 +1321,13 @@
       }
     }, { passive: true });
 
+    window.addEventListener('touchend', () => {
+      targetMouseX = 0;
+      targetMouseY = 0;
+    }, { passive: true });
+
     window.addEventListener('resize', onWindowResize);
 
-    /* Split Titles with Full Screen-Reader Accessibility */
     function splitTitlesIntoChars() {
       const titles = document.querySelectorAll('.slide-title');
       titles.forEach((title) => {
@@ -1150,7 +1363,7 @@
         let speed = 85 + ((i * 53) % 160);
         if (i % 2 === 0) speed = -speed;
         let y = startY + scroll * speed;
-        y = ((y % 92) + 92) % 92 + 4; // keeps dots cleanly within 4%..96%
+        y = ((y % 92) + 92) % 92 + 4;
         dot.style.top = `${y}%`;
       });
     }
@@ -1163,6 +1376,11 @@
         document.getElementById('slide-4')
       ];
       const navLinks = document.querySelectorAll('.nav-link');
+      const scrollCue = document.getElementById('scroll-cue');
+
+      if (scrollCue) {
+        scrollCue.classList.toggle('hidden', scroll > 0.03);
+      }
 
       for (let i = 1; i <= 4; i++) {
         const fill = document.getElementById(`dash-fill-${i}`);
@@ -1217,9 +1435,13 @@
       });
 
       storyDashes.forEach((dash) => {
-        dash.addEventListener('click', () => {
-          const idx = Number(dash.dataset.index || 0);
-          scrollToChapter(idx);
+        const idx = Number(dash.dataset.index || 0);
+        dash.addEventListener('click', () => scrollToChapter(idx));
+        dash.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            scrollToChapter(idx);
+          }
         });
       });
 
@@ -1232,7 +1454,12 @@
     }
 
     function animate() {
-      requestAnimationFrame(animate);
+      if (!isPageVisible) {
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(animate);
+
       const deltaTime = Math.min(clock.getDelta(), 0.05);
       if (mixer) mixer.update(deltaTime);
 
@@ -1305,66 +1532,95 @@
 
     function init() {
       splitTitlesIntoChars();
-
-      scene = new THREE.Scene();
-      scene.background = new THREE.Color('#000000');
-      scene.fog = new THREE.FogExp2('#000000', 0.01);
-
-      camera = new THREE.PerspectiveCamera(50, sizes.width / sizes.height, 0.1, 100);
-      const initialPose = computeCameraPose(0);
-      camera.position.copy(initialPose.position);
-      camera.lookAt(initialPose.lookAt);
-      scene.add(camera);
-
-      createBackgroundShader();
-
-      renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true,
-        alpha: false,
-        powerPreference: 'high-performance'
-      });
-      renderer.setSize(sizes.width, sizes.height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.38;
-
-      // Bake custom warm-bronze & sapphire studio reflections
-      envMapRT = createBronzeStudioEnvironment(renderer);
-      scene.environment = envMapRT.texture;
-
-      const ambientLight = new THREE.AmbientLight('#fff4e6', 0.25);
-      scene.add(ambientLight);
-
-      const keyLight = new THREE.SpotLight('#fff6eb', 6.8);
-      keyLight.position.set(4, 6, 3);
-      keyLight.angle = Math.PI / 4;
-      keyLight.penumbra = 0.9;
-      keyLight.castShadow = true;
-      keyLight.shadow.mapSize.width = 2048;
-      keyLight.shadow.mapSize.height = 2048;
-      keyLight.shadow.camera.near = 1.0;
-      keyLight.shadow.camera.far = 15;
-      keyLight.shadow.bias = -0.001;
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight('#9fd0ff', 4.4);
-      rimLight.position.set(-5, 3, -4);
-      scene.add(rimLight);
-
-      const fillLight = new THREE.DirectionalLight('#ffd7b0', 1.15);
-      fillLight.position.set(-2, -4, 2);
-      scene.add(fillLight);
-
-      createSparks();
-      loadModel();
-      onWindowResize();
       setupNavigation();
       setupCursorHover();
-      animate();
+
+      try {
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color('#000000');
+        scene.fog = new THREE.FogExp2('#000000', 0.01);
+
+        camera = new THREE.PerspectiveCamera(50, sizes.width / sizes.height, 0.1, 100);
+        const initialPose = computeCameraPose(0);
+        camera.position.copy(initialPose.position);
+        camera.lookAt(initialPose.lookAt);
+        scene.add(camera);
+
+        createBackgroundShader();
+
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: false,
+          powerPreference: 'high-performance'
+        });
+        renderer.setSize(sizes.width, sizes.height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.38;
+
+        envMapRT = createBronzeStudioEnvironment(renderer);
+        scene.environment = envMapRT.texture;
+
+        const ambientLight = new THREE.AmbientLight('#fff4e6', 0.25);
+        scene.add(ambientLight);
+
+        const shadowMapRes = isMobileViewport() ? 1024 : 2048;
+        const keyLight = new THREE.SpotLight('#fff6eb', 6.8);
+        keyLight.position.set(4, 6, 3);
+        keyLight.angle = Math.PI / 4;
+        keyLight.penumbra = 0.9;
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = shadowMapRes;
+        keyLight.shadow.mapSize.height = shadowMapRes;
+        keyLight.shadow.camera.near = 1.0;
+        keyLight.shadow.camera.far = 15;
+        keyLight.shadow.bias = -0.001;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight('#9fd0ff', 4.4);
+        rimLight.position.set(-5, 3, -4);
+        scene.add(rimLight);
+
+        const fillLight = new THREE.DirectionalLight('#ffd7b0', 1.15);
+        fillLight.position.set(-2, -4, 2);
+        scene.add(fillLight);
+
+        createSparks();
+        loadModel();
+        onWindowResize();
+        animate();
+      } catch (err) {
+        console.error('WebGL fallback active:', err);
+        const loaderPill = document.getElementById('loader-pill');
+        if (loaderPill) loaderPill.classList.add('hidden');
+        window.addEventListener('scroll', () => {
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const scroll = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+          updateSlides(scroll);
+          updateGridDots(scroll);
+        }, { passive: true });
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        isPageVisible = !document.hidden;
+        if (isPageVisible) {
+          clock.getDelta();
+          if (!rafId && renderer) animate();
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      });
+
+      window.addEventListener('pagehide', () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (envMapRT) envMapRT.dispose();
+        if (renderer) renderer.dispose();
+      });
 
       canvas.addEventListener('webglcontextlost', (e) => {
         e.preventDefault();
